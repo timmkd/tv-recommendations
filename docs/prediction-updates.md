@@ -1507,3 +1507,23 @@ screening table: `data/prediction-batches/2026-11-09-rescan-screening.md`.
 | **Good American Family** | 3.5★ T | 3.5★ T + B3 | 2026-11-08 ramp-from-evidence: pilot strongest, pacing the common complaint — Grabs holds, binge 4→3 |
 | **The Perfect Couple** | 3★ T | 3★ T + B4 | 2026-11-08 ramp-from-evidence: start good, 'drags painfully between' (USA Today) — Grabs holds, binge 5→4 |
 | **Harry Potter** | 4★ T | 4★ T + B4 | 2026-11-08 ramp-from-evidence: pre-air, no episode data — clause kept, marked as a structural estimate |
+
+## 2026-11-12 — New show predictions (/predict-new-shows)
+
+| Show | Old | New | Reason for Change |
+| ---- | --- | --- | ----------------- |
+| **The New Look** | — | 3.5★ T | New: WWII fashion true story; style over substance per critics; together period lane |
+| **High Value Target** | — | 3.5★ T | New: CIA/Saddam true-story limited; weak eps 1-3, interrogation half is the payoff; together |
+| **Wentworth** | — | 4★ S | New: AU prison drama, solo; 4+ seasons bonus withheld — lead exits S4, S5-S7 weakest |
+| **The Lions of Sicily** | — | 3.5★ T | New: Florio dynasty period saga, Italian; mixed reception; together period lane |
+
+Notes: High Value Target aired Sep–Oct 2026 and sits on thin votes (Trakt 106, TMDB 6, no per-episode votes) — its ramp comes from reviews, and it is a `/recheck-predictions` candidate once votes settle. Wentworth: arithmetic with the 4+ seasons bonus would be 4.4 → 4.5★; the bonus was withheld because its job is "the run holds" and this run demonstrably does not (Bea exits end S4; S5-S7 rank lowest) — the Monk lesson.
+
+## 2026-11-12 — Library sync (/sync-library)
+
+**Streaming** (`resync-streaming.ts`, JustWatch): 395 shows, 5 changed — Jury Duty prime-video→netflix; For All Mankind dropped the stale foxtel-now alias (apple-tv-plus only); Mrs. America and A Murder at the End of the World lost 7plus (disney-plus only); The Resident lost stan. Season data on 379/395.
+**Watch status** (`resync-watch-status.ts` from the 2026-11-12 browser capture, 246 watched / 156 watchlist / 246 progress rows, 0 errors): 2 moves — The Lord of the Rings: The Rings of Power → watching (S3 airing, 16/20); High Potential → watching (2/31). Progress (`sync-progress.ts`): 11 rows changed, incl. new episodes for Grey's Anatomy, The Gilded Age, Stick, Elsbeth.
+**Imported from Trakt:** The Lions of Sicily, Wentworth, High Value Target, The New Look (all watchlist). **Tombstoned, not re-imported:** Monsters at Work, Zootopia+, Dream Productions, Rugrats, Aladdin, SS-GB.
+**Stalled list:** unchanged.
+**Predicted:** handled by /predict-new-shows — 4 shows (above).
+**Subscriptions:** Binge confirmed CANCELLED by the user — table already read disney-plus, prime-video, 7plus; CLAUDE.md corrected to match. Wentworth and High Value Target are Binge-only in AU, so not watchable now.
