@@ -432,12 +432,15 @@ Include `tmdbId` and `posterPath` when possible so poster images display.
 ### Current Subscriptions
 
 The `streamingServices` table (`isSubscribed` column) is the source of truth.
-Current list (confirmed with the user 2026-11-12): **Disney+, Prime Video, 7plus**.
-**Binge was cancelled** — the table already had it unsubscribed when the
-2026-11-12 sync found it, and the user confirmed. 7plus was added 2026-11-04 (the
-user: "Channel 7, which I do have" — free-to-air, but marked subscribed so The
-Rookie S7–8 count). (The 2026-10-28 list — Binge, Disney+, Prime Video — and the
-2026-09-10 list — Prime, Paramount+, ABC iview, SBS — are superseded.)
+Current list (confirmed with the user 2026-12-01): **Apple TV+, Prime Video**, plus
+the free-to-air **ABC iview, SBS On Demand, 7plus, 9Now**. **Disney+ is gone** — the
+2026-12-01 sync found the table already changed (Disney+ out; Apple TV+ and the
+free-to-air services in), and the user confirmed the table is right. Binge was
+cancelled 2026-11-12. 7plus was added 2026-11-04 (the user: "Channel 7, which I do
+have" — free-to-air, but marked subscribed so The Rookie S7–8 count). (The
+2026-11-12 list — Disney+, Prime Video, 7plus — the 2026-10-28 list — Binge,
+Disney+, Prime Video — and the 2026-09-10 list — Prime, Paramount+, ABC iview, SBS —
+are superseded.)
 
 Set it with `npx tsx scripts/set-subscriptions.ts <full list of slugs>` — it
 unsubscribes anything not named, so always pass the complete list.

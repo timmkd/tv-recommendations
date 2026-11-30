@@ -1527,3 +1527,47 @@ Notes: High Value Target aired Sep–Oct 2026 and sits on thin votes (Trakt 106,
 **Stalled list:** unchanged.
 **Predicted:** handled by /predict-new-shows — 4 shows (above).
 **Subscriptions:** Binge confirmed CANCELLED by the user — table already read disney-plus, prime-video, 7plus; CLAUDE.md corrected to match. Wentworth and High Value Target are Binge-only in AU, so not watchable now.
+
+## 2026-11-13 — Prediction rescan (profile changes: 2026-11-13)
+
+Screened 194 stale predictions; kept 193 unchanged. Eight reasons cite Marvel, "completionist" or WandaVision. Arcane and BoJack use Marvel only as an animation-needs-IP example. Clone Wars and Prodigy are Star Wars/Trek. Luke Cage, The Defenders and Spider-Noir already sit at 3★, which the new 3.5★ centre minus their own negatives reproduces. Lanterns was the one reason built on the top-of-lane comps.
+
+| Show | Old | New | Reason for Change |
+| ---- | --- | --- | ----------------- |
+| **Lanterns** | 4★ S | 3.5★ S | 2026-11-13 Marvel/superhero 3.5★ centre: no twist bonus (reveal guessable); ramp from ep-3 dip |
+
+## 2026-12-01 — New show predictions (/predict-new-shows)
+
+20 shows from the 2026-12-01 library sync: 7 Trakt watchlist adds and 13 shows whose watch history reached Trakt from JustWatch via /sync-watches (partial watches, most cold for 10-22 months). **Stall rule used (judgment, not yet in the profile):** an early or mid-run stall left cold for 10+ months is drop pattern 8 (quiet abandonment), so it takes -0.5★ off the formula, with a 3★ floor. Applied to Curb, The Hardacres, Van der Valk, Kim's Convenience, Unstable, Still Up, The Super Models and Utopia. Not applied to Always Sunny (46 episodes is a long run enjoyed) or Cunk (one full series finished). Two other judgment calls: Cunk held at 4★ against a 4.4 formula (the 4★ comedy wall), and Ladies in Black lifted to 3.5★ because its 21-vote base is unusable and they finished all six episodes. RT was unavailable (scraper broken) and treated as unknown.
+
+| Show | Old | New | Reason for Change |
+| ---- | --- | --- | ----------------- |
+| **East of Eden** | — | 4★ S | New: Steinbeck limited series, Pachinko-class solo saga; grim, slow open |
+| **WAR** | — | 4★ T | New: legal-drama anthology, Good Wife together lane; thin early-episode data |
+| **12 12 12** | — | 3.5★ T | New: three-timeline heist, Jackal-vs-Lupin together tension; weak first 3 eps |
+| **Where's Wanda?** | — | 3★ S | New: German dark crime-comedy, silly register → solo; thin audience base |
+| **Loot** | — | 3.5★ S | New: Parks-writers workplace comedy, middling audience → 3.5★ solo |
+| **DIG** | — | 4★ S | New: Poehler/Schur workplace-mystery comedy, Schur solo default; mixed reviews |
+| **Imperfect Women** | — | 3.5★ T | New: Big Little Lies-template mystery, together; predictable solve flagged |
+| **Curb Your Enthusiasm** | — | 3.5★ S | New (watched 3/120): formula 4★, held to 3.5★ by the ep-3 stall (pattern 8) |
+| **The Hardacres** | — | 3★ T | New (watched 4/12): Poldark-class period saga, stalled mid-S1 → 3★ together |
+| **Van der Valk** | — | 3★ T | New (watched 4/12): episodic procedural, stalled at S2E1 → 3★ together |
+| **Frasier** | — | 3★ T | New (watched 13/20): cancelled multi-cam revival, soft audience → 3★ together |
+| **It's Always Sunny in Philadelphia** | — | 4★ S | New (watched 46/187): cynical ensemble classic, four seasons in → 4★ solo |
+| **Kim's Convenience** | — | 3.5★ T | New (watched 8/65): warm family sitcom, stalled in weak S1 → 3.5★ together |
+| **Unstable** | — | 3★ S | New (watched 9/16): cancelled workplace comedy, stalled at S2E1 → 3★ solo |
+| **Still Up** | — | 3★ S | New (watched 1/8): cancelled quirky romcom, pilot-only stall → 3★ solo |
+| **Ladies in Black** | — | 3.5★ T | New (completed 6/6): Australian period drama, 21-vote base unusable → 3.5★ together |
+| **The Last Thing He Told Me** | — | 3.5★ T | New (S1 watched): Hello Sunshine floor, enjoyed together; S2 unwatched |
+| **The Super Models** | — | 3★ T | New (watched 1/4): docuseries stalled after ep 1 → 3★ together |
+| **Cunk on...** | — | 4★ S | New (one series watched): deadpan mockumentary, formula 4.4 held to the 4★ comedy wall |
+| **Utopia** | — | 4★ S | New (watched 2/40): Australian workplace satire, formula 4.7 held to 4★ by stall + AU comedy ceiling |
+
+## 2026-12-01 — Library sync (/sync-library)
+
+**Streaming** (`resync-streaming.ts`, JustWatch): 398 shows, 7 changed — Jury Duty netflix→prime-video; What We Do in the Shadows dropped the stale foxtel-now alias (sbs-on-demand only); Dying for Sex gained sbs-on-demand; The Resident, Rake and Future Man lost netflix; Rectify lost stan. Rectify and Future Man went empty, which means unknown, not unavailable. Season data on 380/398.
+**Watch status** (`resync-watch-status.ts` from the 2026-12-01 browser capture, 262 watched / 160 watchlist / 262 progress rows, 0 errors): 6 moves — Rosehaven → watching (3/40); Band of Brothers → watching (1/10); The New Look → watching (3/10, still dropped and hidden); Abbott Elementary → completed (98/98, caught up — flips back to watching once 6x7 airs); VisionQuest → completed (8/8); Ladies in Black → completed (6/6). Progress (`sync-progress.ts`): 35 rows changed, incl. new episodes for MobLand, Grey's Anatomy, The Gilded Age, Stick, Elsbeth, Yellowjackets and 3 Body Problem S2.
+**Imported from Trakt:** 20. Watchlist: East of Eden, WAR, 12 12 12, Where's Wanda?, Loot, DIG, Imperfect Women. Watch history pushed from JustWatch to Trakt by /sync-watches and new to the Trakt capture: Curb Your Enthusiasm, The Hardacres, Van der Valk, Frasier (2023), It's Always Sunny in Philadelphia, Kim's Convenience, Unstable, Still Up, Ladies in Black, The Last Thing He Told Me, The Super Models, Cunk on..., Utopia. **Tombstoned, not re-imported:** Monsters at Work, Zootopia+, Dream Productions, Rugrats, Aladdin, SS-GB.
+**Stalled list:** added 8 history imports, cold 11-22 months and confirmed by the user: Curb Your Enthusiasm, The Hardacres, Van der Valk, Frasier, Kim's Convenience, Unstable, Still Up, The Super Models. The three predicted at 4★ stay out as resume candidates: It's Always Sunny, Cunk on..., Utopia.
+**Predicted:** handled by /predict-new-shows — 20 shows (above).
+**Subscriptions:** the table reads apple-tv-plus, prime-video, abc-iview, sbs-on-demand, 7plus, 9now — Disney+ is gone and Apple TV+ was added. The user confirmed the table is right, so it was left unchanged and the CLAUDE.md "Current Subscriptions" paragraph was corrected to match.
