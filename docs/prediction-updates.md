@@ -1615,3 +1615,24 @@ Utopia reverted to 4★ after the user said the first two episodes were "pretty 
 | **Perry Mason** | 3.5★ S | 3.5★ S | text fix: 'Boardwalk Empire 3.5★' was a prediction — comps now Fargo / Better Call Saul |
 | **Race Across the World** | 3.5★ T | 3.5★ T | text fix: platform name removed |
 | **A Spy Among Friends** | 3.5★ T | 3.5★ T | text fix: The Night Manager is now 4★ (S2 lifted it), not 3.5★ |
+
+## 2026-12-01 — Premature-prediction recheck (/recheck-predictions)
+
+Screened 94 unrated predictions (airtime-screen.ts); 16 flagged (1 premature, 9 new-episode, 7 thin-vote, 7 stale-phrase).
+Trakt refreshed for 13 shows via the browser session; IMDB unavailable, Trakt is the base.
+
+| Show | Old | New | Reason for Change |
+| ---- | --- | --- | ----------------- |
+| **Nocturne** | 3★ S | 3.5★ S | Post-air recheck: predicted on 2 eps/78 votes; 6 aired, Trakt 8.5/767, Guardian rave — 3→3.5★ S |
+| **Line of Fire** | 3.5★ T | 3.5★ T | Mid-season recheck: predicted after 6 eps/154 votes; 9 aired, 8.3/277, mixed-positive — 3.5★ T holds |
+| **High Country** | 3.5★ T | 3.5★ T | Mid-season recheck: S2 aired; Trakt 6.75/159→7.0/212, warmer S2 notices — 3.5★ T holds, refreshed |
+| **Black Doves** | 4★ T | 4★ T | Mid-season recheck: S2 aired Nov, Metacritic 78→83, Trakt 7.85/6k — 4★ T holds, refreshed |
+| **Ludwig** | 4★ T | 4★ T | Mid-season recheck: S2 aired, reviews hold, Trakt 8.0→8.2/1.8k, S3 renewed — 4★ T holds, refreshed |
+| **My Brilliant Career** | 4★ T | 4★ T | Vote-settle recheck: 281→495 votes at 7.5; warm reviews, love-triangle gripe — 4★ T holds, refreshed |
+| **The Lowdown** | 3.5★ S | 3.5★ S | Mid-season recheck: S2 aired, reviews hold, Trakt 7.2→7.5/969 — 3.5★ S holds, refreshed |
+| **Rooster** | 4★ S | 4★ S | Post-air recheck: S1 done, RT 88/MC 68, finale 'aggressively fine' — 4★ S holds as an optimistic call |
+| **Dexter: Resurrection** | 3.5★ S | 3.5★ S | Mid-season recheck: S2 airing, Trakt 8.6→8.8/8k, warm reviews — 3.5★ S holds; drops together-drop comp |
+| **The Empress** | 4★ T | 4★ T | Post-air recheck: S2+S3 aired, ended as planned, Trakt 8.1/1.5k — 4★ T holds, refreshed |
+
+**Checked and left unchanged (no write):** Apocalypse 3★ T — 23 votes still unusable, no finale coverage, the sag call stands; Return to Paradise 3.5★ T — S2 aired to cosy-crime notices, but the case-of-the-week cluster (Monk, Elsbeth 3★) still caps it; Tracker 3.5★ T — 63 eps, S3 RT 77% on 3 reviews, same case-of-the-week shape.
+**Skipped (recently re-verified / pre-air):** Youth — thin-vote only, refreshed 2026-11-04; High Value Target — thin-vote only, predicted 2026-11-12; 12 12 12, DIG, Where's Wanda? — predicted today; Harry Potter — pre-air, re-derive after 2026-12-25.

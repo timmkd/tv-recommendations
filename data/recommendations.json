@@ -1,18 +1,20 @@
 {
-  "generatedAt": "2026-11-04T04:00:00.000Z",
+  "generatedAt": "2026-12-01T09:00:00.000Z",
   "subscribedServices": [
-    "binge",
-    "disney-plus",
+    "apple-tv-plus",
     "prime-video",
-    "7plus"
+    "abc-iview",
+    "sbs-on-demand",
+    "7plus",
+    "9now"
   ],
   "soloProfile": {
-    "summary": "Solo is for psychological sci-fi, jaw-drop reveals, workplace comedy, dark satire, and anything Helen would bounce off: superhero, sci-fi/fantasy, crude humour, slow cerebral drama.",
+    "summary": "Solo is for psychological sci-fi, jaw-drop reveals, comfort comedy with real laughs, dark satire, and anything Helen would bounce off: superhero, sci-fi/fantasy, crude humour, slow cerebral drama, and sitcoms.",
     "loves": [
       "Mystery boxes that resolve (Severance, Dark, Silo)",
       "Jaw-drop reveals and twists",
-      "Office-lineage workplace comedy",
-      "Star Trek and Marvel completionism",
+      "Comfort comedy with big laughs (Parks, Cunk, Curb)",
+      "Star Trek completionism",
       "Australian content",
       "Dry, sharp dark comedy (Barry, The Great)"
     ],
@@ -20,31 +22,31 @@
       "Cancelled shows with unresolved endings",
       "Open-ended mystery boxes that never pay off (Westworld)",
       "Slow and intense with no payoff (Mindhunter)",
-      "Shows that only get good after two or more seasons"
+      "Annoying leads, and acclaim without laughs (The Chair Company)"
     ],
     "topShows": [
       "Severance 5★",
       "Parks and Recreation 5★",
       "The Office 5★",
+      "Breaking Bad 4.5★",
       "Dark 4.5★",
       "Brooklyn Nine-Nine 4.5★",
-      "Pluribus 4.5★",
-      "Lower Decks 4.5★"
+      "Pluribus 4.5★"
     ]
   },
   "togetherProfile": {
-    "summary": "Together works on momentum: spy and crime thrillers, prestige true stories, period drama and warm, relatable comedy. Dark is fine when it is purposeful and moves; slow, bleak or silly is where Helen drops out.",
+    "summary": "Together works on momentum: spy and crime thrillers, prestige true stories, period drama and warm dramedy with real-life stakes. Dark is fine when it is purposeful and moves; slow, bleak or silly is where Helen drops out, and sitcoms play better solo.",
     "loves": [
       "Spy and crime thrillers (Slow Horses, Bodyguard)",
       "Prestige true stories, especially WWII with hope",
       "Period drama (The Crown, The Gilded Age)",
-      "Dry, grounded wit over zany humour",
+      "Dramedy with real-life stakes (Shrinking, A Man on the Inside)",
       "Procedurals with a serialised spine"
     ],
     "avoids": [
       "Superhero, sci-fi and fantasy",
       "Bleak shows with no purpose (Happy Valley)",
-      "Silly or quirky comedy",
+      "Silly or quirky comedy, and sitcoms in general",
       "Shows that fizzle mid-run",
       "Crude humour"
     ],
@@ -60,125 +62,104 @@
   },
   "solo": [
     {
-      "title": "The Expanse",
-      "year": 2015,
-      "tmdbId": 63639,
-      "posterPath": "/8djpxDeWpINnGhjpFXQjnBe6zbx.jpg",
-      "reason": "Top of your solo start list. The protomolecule arc is a slow-release mystery box with real jaw-drop payoffs, six complete seasons and an ending that lands — your Foundation and Silo lane exactly. On Prime Video.",
-      "streamingServices": [
-        "prime-video"
-      ],
+      "title": "Widow's Bay",
+      "year": 2026,
+      "tmdbId": 270476,
+      "posterPath": "/5lcxWLVAEICkFpuAiV1aMy7ZZj3.jpg",
+      "reason": "Your highest-predicted cold start on a service you have. A folk-horror mystery-comedy with a generational reveal in the finale — the jaw-drop payoff you rate above everything (Dark, Severance). Ten episodes, S1 complete. Real scares and supernatural mythology keep it solo. On Apple TV+.",
+      "streamingServices": ["apple-tv-plus"],
       "confidence": "high",
       "predictedRating": 4.5
     },
     {
-      "title": "VisionQuest",
-      "year": 2026,
-      "tmdbId": 213375,
-      "posterPath": "/xK27l5uwaVyZSlENWnmLlWwDQNS.jpg",
-      "reason": "You're two episodes in. The close of the WandaVision trilogy, with critics calling it humane and hopeful — keep going while it's fresh. On Disney+.",
-      "streamingServices": [
-        "disney-plus"
-      ],
-      "confidence": "medium",
-      "predictedRating": 4.0
+      "title": "Silo",
+      "year": 2023,
+      "tmdbId": 125988,
+      "posterPath": "/c2OijvbFEXBW1onbzuvENr4CGQB.jpg",
+      "reason": "Season 3 is waiting. You rated Silo 4.5★ with binge 5 — a mystery box that keeps paying off rather than stalling. Pick it up where you left off on Apple TV+.",
+      "streamingServices": ["apple-tv-plus"],
+      "confidence": "high",
+      "predictedRating": 4.5
     },
     {
-      "title": "Mr Inbetween",
-      "year": 2018,
-      "tmdbId": 81358,
-      "posterPath": "/1FkONly4j7hxi6Pz5CmuhRN1Ops.jpg",
-      "reason": "In progress. Australian hitman dramedy with bone-dry wit and short episodes — Barry 4★ is the comp. Three seasons, complete. On Binge.",
-      "streamingServices": [
-        "binge"
-      ],
-      "confidence": "medium",
-      "predictedRating": 4.0
-    },
-    {
-      "title": "12 Monkeys",
+      "title": "The Expanse",
       "year": 2015,
-      "tmdbId": 60948,
-      "posterPath": "/w5u1PqBYfDyfrlkxADTA38jYG3I.jpg",
-      "reason": "Time-loop thriller that becomes a payoff machine, building to a finale that famously sticks the landing, with twisty episode-end hooks from the start. Four seasons, complete. On Prime Video.",
-      "streamingServices": [
-        "prime-video"
-      ],
-      "confidence": "medium",
-      "predictedRating": 4.0
+      "tmdbId": 63639,
+      "posterPath": "/8djpxDeWpINnGhjpFXQjnBe6zbx.jpg",
+      "reason": "The protomolecule arc is a slow-release mystery box with real jaw-drop payoffs, six complete seasons and an ending that lands — your Foundation and Silo lane exactly. On Prime Video and SBS On Demand.",
+      "streamingServices": ["prime-video", "sbs-on-demand"],
+      "confidence": "high",
+      "predictedRating": 4.5
     },
     {
-      "title": "Devs",
+      "title": "Mr. Robot",
+      "year": 2015,
+      "tmdbId": 62560,
+      "posterPath": "/kv1nRqgebSsREnd7vdC2pSGjpLo.jpg",
+      "reason": "You've seen the pilot. An unreliable-narrator psychological thriller with genuine jaw-drop reveals — the Dark and Severance lane — complete across four seasons with a planned ending. The dense early episodes pick up from ep 4. Free on 7plus.",
+      "streamingServices": ["7plus"],
+      "confidence": "high",
+      "predictedRating": 4.5
+    },
+    {
+      "title": "Ted Lasso",
       "year": 2020,
-      "tmdbId": 81349,
-      "posterPath": "/uv63iNWOh69bSJYJQZjiX6n8B3m.jpg",
-      "reason": "Alex Garland's determinism thriller — eight episodes, fully resolved, in the Severance and Dark lane. Slow and cerebral, so a solo watch. On Disney+.",
-      "streamingServices": [
-        "disney-plus"
-      ],
-      "confidence": "medium",
-      "predictedRating": 4.0
-    },
-    {
-      "title": "Justified",
-      "year": 2010,
-      "tmdbId": 1436,
-      "posterPath": "/ie1quhMk09lDtvtAyQAHTu09R9Z.jpg",
-      "reason": "Dry, deadpan Elmore Leonard crime with a real serialised spine in Raylan versus Boyd. Six seasons that end well. On Disney+ and Binge.",
-      "streamingServices": [
-        "disney-plus",
-        "binge"
-      ],
-      "confidence": "medium",
-      "predictedRating": 4.0
+      "tmdbId": 97546,
+      "posterPath": "/5fhZdwP1DVJ0FyVH6vrFdHwpXIn.jpg",
+      "reason": "Season 4 is on Apple TV+ and you rated the show 4★ three seasons in. Warm, low-friction comfort comedy — exactly what you want a solo comedy for.",
+      "streamingServices": ["apple-tv-plus"],
+      "confidence": "high",
+      "predictedRating": 4
     },
     {
       "title": "The Night Of",
       "year": 2016,
       "tmdbId": 66276,
       "posterPath": "/q13XJHdnsmxQL9rXRcnNDrZGHjO.jpg",
-      "reason": "Eight-episode murder case that becomes a takedown of the justice system. Contained, complete and gripping. On Prime Video.",
-      "streamingServices": [
-        "prime-video"
-      ],
+      "reason": "An eight-episode murder case where the justice system is the villain — dark but purposeful, and complete. A contained prestige watch with no cancellation risk. On Prime Video.",
+      "streamingServices": ["prime-video"],
       "confidence": "medium",
-      "predictedRating": 4.0
+      "predictedRating": 4
     },
     {
-      "title": "Six Feet Under",
-      "year": 2001,
-      "tmdbId": 1274,
-      "posterPath": "/sCgzLaVlFy8KxtxRPvt1V5MNTDb.jpg",
-      "reason": "A prestige classic with a famous final episode. Heavy subject matter with dark humour as the buffer; expect a 4★ watch, not a binge. On Prime Video.",
-      "streamingServices": [
-        "prime-video"
-      ],
+      "title": "Your Friends & Neighbors",
+      "year": 2025,
+      "tmdbId": 241609,
+      "posterPath": "/lo01EVDVrpGqd0fFWP4RBIQe4OK.jpg",
+      "reason": "Jon Hamm as a sacked hedge-funder robbing his rich neighbours — acid class satire with a heist engine, your Barry and The Great lane. Predicted binge 5. On Apple TV+.",
+      "streamingServices": ["apple-tv-plus"],
       "confidence": "medium",
-      "predictedRating": 4.0
+      "predictedRating": 4
     },
     {
-      "title": "Rake",
-      "year": 2010,
-      "tmdbId": 34379,
-      "posterPath": "/fEZ7l6pKP0ORZ26VsBjeEnRPKG5.jpg",
-      "reason": "Australian legal comedy-drama with Richard Roxburgh as a gloriously self-destructive barrister. Hacks 4★ is the comp, but this is episodic enough to judge in three episodes. On Prime Video.",
-      "streamingServices": [
-        "prime-video"
-      ],
+      "title": "Small Prophets",
+      "year": 2026,
+      "tmdbId": 312693,
+      "posterPath": "/39pC4gr8GTD7dDcuoGLbbyZSyTk.jpg",
+      "reason": "An optimistic call: Mackenzie Crook's gentle comedy, with a missing-partner mystery as its spine. Six half-hour episodes, so two will tell you whether it charms you. On Apple TV+.",
+      "streamingServices": ["apple-tv-plus"],
       "confidence": "medium",
-      "predictedRating": 4.0
+      "predictedRating": 4
     },
     {
-      "title": "Marvel's Jessica Jones",
-      "year": 2015,
-      "tmdbId": 38472,
-      "posterPath": "/paf9wL3mOW9LT3ZjRxXqJcjeMEv.jpg",
-      "reason": "Rated 4★ and paused on purpose — your note says you want to catch up on the other Marvel Netflix shows first. Pick it back up once those are done. On Disney+.",
-      "streamingServices": [
-        "disney-plus"
-      ],
-      "confidence": "low",
-      "predictedRating": 4.0
+      "title": "Detectorists",
+      "year": 2014,
+      "tmdbId": 61828,
+      "posterPath": "/5BCQaZ8HrLjq6diLsIQxZuzXqiK.jpg",
+      "reason": "An optimistic call: the cosiest British comedy going — two metal-detecting friends across three short seasons. It lives or dies on comfort, which is what you want a solo comedy for; give it two episodes. On Prime Video.",
+      "streamingServices": ["prime-video"],
+      "confidence": "medium",
+      "predictedRating": 4
+    },
+    {
+      "title": "Utopia",
+      "year": 2014,
+      "tmdbId": 63699,
+      "posterPath": "/8ySda8281t4X98oiencwmqmHfDi.jpg",
+      "reason": "You liked the first two episodes and drifted rather than bailed. Working Dog's bureaucracy satire, five seasons, free on ABC iview — pick it up at ep 3.",
+      "streamingServices": ["abc-iview"],
+      "confidence": "medium",
+      "predictedRating": 4
     }
   ],
   "together": [
@@ -187,123 +168,100 @@
       "year": 2001,
       "tmdbId": 4613,
       "posterPath": "/8JMXquNmdMUy2n2RgW8gfOM0O3l.jpg",
-      "reason": "The strongest together start in your library: Chernobyl's structural twin — true-story WWII prestige, ten episodes, complete. Heavy, but purposeful and hopeful, the shape that just landed 4.5★ with We Were the Lucky Ones. On Prime Video.",
-      "streamingServices": [
-        "prime-video"
-      ],
+      "reason": "You've started it — keep going. The Chernobyl-shaped prestige true story: WWII, ten episodes, complete, peak production. On Prime Video.",
+      "streamingServices": ["prime-video"],
       "confidence": "high",
-      "predictedRating": 5.0
+      "predictedRating": 5
+    },
+    {
+      "title": "Slow Horses",
+      "year": 2022,
+      "tmdbId": 95480,
+      "posterPath": "/dnpatlJrEPiDSn5fzgzvxtiSnMo.jpg",
+      "reason": "Season 6 is ready on Apple TV+. Your favourite together spy show, and Jackson Lamb's one-liners are Helen's favourite thing in it.",
+      "streamingServices": ["apple-tv-plus"],
+      "confidence": "high",
+      "predictedRating": 4.5
     },
     {
       "title": "The Rookie",
       "year": 2018,
       "tmdbId": 79744,
       "posterPath": "/70kTz0OmjjZe7zHvIDrq2iKW7PJ.jpg",
-      "reason": "In progress and rated 4.5★ — your top-rated together show still airing. Pick up from S7 E9 — S7 and S8 are on 7plus (Disney+ stops at S6).",
-      "streamingServices": [
-        "7plus"
-      ],
+      "reason": "Season 8 is on 7plus. Your best-rated together procedural — 4.5★ seven seasons in, with the serialised spine that keeps a case-of-the-week show from going stale.",
+      "streamingServices": ["7plus"],
       "confidence": "high",
       "predictedRating": 4.5
+    },
+    {
+      "title": "For All Mankind",
+      "year": 2019,
+      "tmdbId": 87917,
+      "posterPath": "/mNXT1QjRCEasXGH3rHCTQm0A0Su.jpg",
+      "reason": "Season 5 is on Apple TV+ — you're 41 episodes in and rated it 4★. Its spinoff, Star City, is waiting on the same service after it.",
+      "streamingServices": ["apple-tv-plus"],
+      "confidence": "high",
+      "predictedRating": 4
     },
     {
       "title": "Broadchurch",
       "year": 2013,
       "tmdbId": 1427,
       "posterPath": "/2NhBFUTg5KVBmGwafxtLwVdsqrr.jpg",
-      "reason": "In progress and rated 4★ with binge 5. Finish the remaining series — it's the together crime sweet spot. On Prime Video and Binge.",
-      "streamingServices": [
-        "prime-video",
-        "binge"
-      ],
+      "reason": "Finish season 3 — six episodes left. Your together crime sweet spot, in your own words: 'I would not watch it on my own but love watching with Helen.' On Prime Video.",
+      "streamingServices": ["prime-video"],
       "confidence": "high",
-      "predictedRating": 4.0
+      "predictedRating": 4
     },
     {
-      "title": "Line of Duty",
-      "year": 2012,
-      "tmdbId": 43982,
-      "posterPath": "/pBAp7VfKVQKQIiLRJHZSMGtyXAB.jpg",
-      "reason": "From Bodyguard's creator (4★ together) — propulsive anti-corruption thriller built on legendary interrogation scenes. Each season is a self-contained case, so you can stop cleanly. On Binge.",
-      "streamingServices": [
-        "binge"
-      ],
-      "confidence": "high",
-      "predictedRating": 4.0
-    },
-    {
-      "title": "Unforgotten",
-      "year": 2015,
-      "tmdbId": 62505,
-      "posterPath": "/bfysfq7JDBWKLpkKPaOU2FpfmB.jpg",
-      "reason": "Cold-case British crime with Nicola Walker; each series is a self-contained case. The Broadchurch lane, gentler. On Binge.",
-      "streamingServices": [
-        "binge"
-      ],
+      "title": "Down Cemetery Road",
+      "year": 2025,
+      "tmdbId": 252000,
+      "posterPath": "/dj3QTYe7OVPjFTpUoEp2GEyLNrR.jpg",
+      "reason": "From Mick Herron, the Slow Horses author: Emma Thompson and Ruth Wilson chase a missing girl into a conspiracy. The closest thing to more Slow Horses. On Apple TV+.",
+      "streamingServices": ["apple-tv-plus"],
       "confidence": "medium",
-      "predictedRating": 4.0
+      "predictedRating": 4
     },
     {
-      "title": "Ludwig",
-      "year": 2024,
-      "tmdbId": 243360,
-      "posterPath": "/pzLfjlJHXGsEqtaCwBLFekRSH0q.jpg",
-      "reason": "David Mitchell as a grumpy puzzle-setter impersonating his detective twin — cosy case-of-the-week with the dry-wit lead Helen loves. On Binge.",
-      "streamingServices": [
-        "binge"
-      ],
+      "title": "Blue Lights",
+      "year": 2023,
+      "tmdbId": 218344,
+      "posterPath": "/7sBx40gwTCSiZ9NI8WWARjQq1hm.jpg",
+      "reason": "An optimistic call: Belfast rookie cops — tense, character-driven and serialised, the shape of The Rookie. Three seasons, free on SBS On Demand.",
+      "streamingServices": ["sbs-on-demand"],
       "confidence": "medium",
-      "predictedRating": 4.0
+      "predictedRating": 4
     },
     {
-      "title": "High Potential",
-      "year": 2024,
-      "tmdbId": 226637,
-      "posterPath": "/xCtaUDBUP1iKqtoqpHfeH1T2pWF.jpg",
-      "reason": "Procedural with a serialised spine — a single mum with an exceptional mind, plus the mystery of her missing husband. Easy weeknight watch. On Disney+.",
-      "streamingServices": [
-        "disney-plus"
-      ],
+      "title": "Hijack",
+      "year": 2023,
+      "tmdbId": 198102,
+      "posterPath": "/2C51clnxQdiqPDeqQlXcUx70hse.jpg",
+      "reason": "An optimistic call: Idris Elba and a hijacked flight in real time, seven episodes — short British-thriller tension like Bodyguard. Treat season 1 as the whole commitment. On Apple TV+.",
+      "streamingServices": ["apple-tv-plus"],
       "confidence": "medium",
-      "predictedRating": 4.0
-    },
-    {
-      "title": "Friday Night Lights",
-      "year": 2006,
-      "tmdbId": 4278,
-      "posterPath": "/Eu7MzZY1DldJ683z7vLkILHNRD.jpg",
-      "reason": "Ignore the football: it's a grounded marriage-and-family drama built around Coach and Tami Taylor. Five complete seasons. On Prime Video and Binge.",
-      "streamingServices": [
-        "prime-video",
-        "binge"
-      ],
-      "confidence": "medium",
-      "predictedRating": 4.0
+      "predictedRating": 4
     },
     {
       "title": "Say Nothing",
       "year": 2024,
       "tmdbId": 245256,
       "posterPath": "/bAF3gTGuFNDdzGUIAnDqi5nbFf3.jpg",
-      "reason": "Nine-episode true story of the Troubles built on a disappearance and its cover-up. Grim but purposeful, with a real mystery spine. On Disney+.",
-      "streamingServices": [
-        "disney-plus"
-      ],
+      "reason": "The Troubles through Dolours Price and the McConville disappearance — a prestige true story in your Chernobyl lane. The middle wanders, but the finale rewards sticking with it. Free on SBS On Demand.",
+      "streamingServices": ["sbs-on-demand"],
       "confidence": "medium",
-      "predictedRating": 4.0
+      "predictedRating": 4
     },
     {
-      "title": "Wolf Hall",
-      "year": 2015,
-      "tmdbId": 61697,
-      "posterPath": "/dGuiMtUQBGxM3ZWosphO2MdYw8o.jpg",
-      "reason": "Mark Rylance as Thomas Cromwell — The Crown's together lane, complete across two runs. Slower and more austere, so one for a focused evening. On Binge and Prime Video.",
-      "streamingServices": [
-        "binge",
-        "prime-video"
-      ],
-      "confidence": "low",
-      "predictedRating": 4.0
+      "title": "Masters of the Air",
+      "year": 2024,
+      "tmdbId": 46518,
+      "posterPath": "/rSAmgcoA74371rplbqM27yVsd3y.jpg",
+      "reason": "The Band of Brothers companion piece — WWII true story, together's most reliable lane. Reviewed below its predecessor, so start it after Band of Brothers rather than instead of it. On Apple TV+.",
+      "streamingServices": ["apple-tv-plus"],
+      "confidence": "medium",
+      "predictedRating": 4
     }
   ]
 }
