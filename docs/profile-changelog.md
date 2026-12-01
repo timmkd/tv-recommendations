@@ -5,8 +5,8 @@ The two marker lines are updated ONLY by `scripts/mark-review-done.ts` — never
 You MAY hand-append `- [ ]` entries to the Pending section after manually editing
 `docs/taste-profile.md`; `/rescan-predictions` will pick them up.
 
-**Last ratings review:** 2026-11-04T03:16:58.103Z
-**Last prediction rescan:** 2026-11-09T06:12:37.949Z
+**Last ratings review:** 2026-12-01T06:51:34.351Z
+**Last prediction rescan:** 2026-11-13T06:00:54.907Z
 
 ## Pending prediction rescan
 
@@ -40,3 +40,7 @@ Examples of well-formed entries:
 - [x] 2026-11-04 | RULE-CHANGE | Multi-season ramp penalty for cold starts: -0.5★ when the good stretch starts at S2+ (none -> -0.5★ provisional), ramp "picks up from S N", prediction text must state the end-state payoff | affects: reason~"picks up from S", reason~"later seasons", reason~"first season", reason~"season 1", reason~"gets better"
 - [x] 2026-11-04 | RULE-CHANGE | Multi-season ramp refined: number = end-state rating, text must state the weak-stretch rating ("S1 likely 3.5★"); -0.5★ only when the ramp is 2+ seasons (old: -0.5★ for any S2+ ramp -> new: one-season ramp free) | affects: reason~"picks up from S", reason~"cold start"
 - [x] 2026-11-08 | RULE-CHANGE | Ramp clause must come from per-episode evidence (scripts/episode-scores.ts + reviews), not format; `Grabs from ep 1.` is a finding, not a default (old: inferred from format, 126/179 backfill rows Grabs -> new: read from per-episode shape; 3 of 4 Disney+ Grabs were wrong) | affects: reason~"Grabs from ep 1"
+- [x] 2026-11-13 | RULE-CHANGE | Marvel is a completion lane centred on 3.5★: start at 3.5★, 4★+ needs a named lift beyond the IP (formal invention or personal hook); follow-ons don't inherit the parent's rating (old: Marvel grouped with ~4★ loved-franchise lane -> new: 3.5★ centre; VisionQuest pred 4★ -> 3.5★, 14 rated Marvel shows avg 3.46★) | affects: reason~"Marvel", reason~"completionist", reason~"WandaVision"
+- [ ] 2026-12-01 | RULE-CHANGE | Family-sitcom → TOGETHER exception retired: sitcoms default solo, dry-wit register included; together only for dramedy with real-life stakes (old: family sitcom format -> together -> new: solo; Kim's + Frasier 2023 both flipped together -> solo, family sitcoms 5 solo vs 2 together) | affects: comedy, pref=together, reason~"family sitcom", reason~"dry, grounded"
+- [ ] 2026-12-01 | LESSON | Solo comedy graded on laughs + comfort: 4★ needs big-laughs or comfort-watch evidence; cringe/absurdist is no lift; an annoying lead hurts solo too (none -> lesson; Chair Company pred 4★ -> 3★, Always Sunny 4★ -> 3.5★) | affects: comedy, pref=solo, reason~"cringe", reason~"absurdist"
+- [ ] 2026-12-01 | RULE-CHANGE | Optimistic tie-break: round UP one half-star when the evidence supports either value and a named upside path exists in Tim's own ratings; disclosed in the reason as "Optimistic call:" with the honest range + an exit test (old: round to nearest -> new: round up with named upside; 3★+ only, never on acclaim alone, never through a hard cap) | affects: reason~"Predicted 3.5★"

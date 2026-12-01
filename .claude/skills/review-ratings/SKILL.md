@@ -58,6 +58,12 @@ rate now, re-run Step 1.
 
 1. Build a table for every new rating:
    `Show | Predicted | Actual | Δ | Pref predicted/actual | note excerpt`.
+   Mark every row whose `predictedRatingReason` contains `Optimistic call:` with
+   `[OPT]`, and report those rows separately: n, how many landed at or above the
+   predicted number, how many at the lower end of the stated range, and how many
+   below it. Optimistic calls are SUPPOSED to over-predict sometimes — a landing
+   at the lower end is the rule working, not a miss to fix. Only when most land
+   BELOW the stated range, propose tightening the tie-break (worksheet Step 4).
 2. Run `npx tsx scripts/profile-stats.ts` for fresh aggregate numbers
    (distribution, solo/together averages, MAE, bias, within-0.5★).
 3. For EACH show with `|Δ| >= 1.0` (and each `[PREF FLIP]`), answer these three

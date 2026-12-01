@@ -78,6 +78,22 @@ predicted = base + sum(modifiers)
 ```
 
 - Round to the nearest 0.5.
+- **Optimistic tie-break (user rule, Dec 2026).** Predictions exist to help pick
+  what to START, so a promising-but-uncertain show must not get lost under a
+  cautious number. When the evidence genuinely supports two adjacent half-stars,
+  round UP to the higher one instead of to the nearest — but only if you can name
+  the **upside path**: a core sweet spot, or a same-watch-mode comp in Tim's own
+  ratings at or above the higher number. Limits:
+  - One half-star at most, and only when the lower value is 3★ or more.
+  - Never on acclaim alone (RT, awards, launch hype) — acclaim buys persistence,
+    not enjoyment (The Chair Company, predicted 4★ → rated 3★).
+  - Never through a hard cap: the 4.5★ new-comedy ceiling, binge ≥ 4 for 5★, the
+    Marvel 3.5★ centre without a named lift.
+  - It MUST be called out in the reason (Step 7, rule 8). An undisclosed
+    optimistic call is a faked rating.
+  Why it matters: Watch Next on `/platforms` only shows quality ≥ 4★, so a 3.5★
+  prediction is invisible there. Band of Brothers (predicted 5★) is the model —
+  Tim isn't sure it is a 5★, but the number is why he is finding out.
 - Clamp to the range 0.5–5.
 - If the result is below 3★: apply the "Completion Risk" table from the taste
   profile, say so explicitly in the reason, and seriously consider whether the
@@ -152,6 +168,14 @@ The reason must satisfy ALL of these (scripts/apply-predictions.ts enforces most
    with Helen-risk → "Strict 2-episode test".
 6. Explains the solo/together call.
 7. NEVER mentions streaming platform names (predictions are platform-agnostic).
+8. **If the Step 4 optimistic tie-break fired, says so**, with the fixed phrase
+   `Optimistic call:` followed by the honest range, the named upside path and the
+   exit test — e.g. "Optimistic call: the evidence sits between 3.5★ and 4★;
+   rounded up for the WWII-true-story-together lane (We Were the Lucky Ones 4.5★).
+   If eps 1-2 don't grab you both, stop — that is the answer." The exit test is
+   what keeps an optimistic number an invitation to try, not an obligation to
+   finish. Don't paraphrase the phrase: `/review-ratings` greps for it to score
+   optimistic calls separately.
 
 Reference example (490 chars):
 
