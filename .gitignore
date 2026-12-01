@@ -49,6 +49,8 @@ data/shows.json.bak
 
 # Trakt session captures + resync logs (local only, regenerate as needed)
 .trakt-*.json
+.justwatch-*.json
+.watch-sync-*
 .streaming-resync-log.txt
 
 # LLM data packages (regenerate with /export-chatgpt-package; contain review notes in bulk)

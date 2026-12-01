@@ -475,7 +475,7 @@ For the full taste profile, prediction formula, modifiers, solo/together decisio
 
 ## Skills (`.claude/skills/`)
 
-Six skills cover the recurring work. Each one puts the mechanics in validated
+Seven skills cover the recurring work. Each one puts the mechanics in validated
 scripts with `SUMMARY:` / `RESULT:` lines and STOP gates — follow them literally.
 
 | Skill | Use when | Writes |
@@ -486,6 +486,7 @@ scripts with `SUMMARY:` / `RESULT:` lines and STOP gates — follow them literal
 | `/review-ratings` | The user has rated / re-rated shows: learn from accuracy, update the taste profile | `docs/taste-profile.md`, changelog marker |
 | `/rescan-predictions` | After profile changes: propagate them to existing predictions | Predictions |
 | `/export-chatgpt-package` | Build `exports/chatgpt-package-<date>/` (+zip) for an external LLM to write reports; includes a platform report card and an analyst prompt | `exports/` only (gitignored) |
+| `/sync-watches` | Trakt ⇄ JustWatch watched-episode sync (added 2026-11-12). The user tracks episodes in **both** apps; this makes them agree. Two-way, **add only**; backfills only in-progress shows onto JustWatch. Both accounts are read AND written through logged-in Chrome tabs (JustWatch: Firebase token in `localStorage['jw/user']`). Skips shows whose episode numbering differs (Bluey, Lupin, Survivor) | The user's Trakt history and JustWatch tracking. **Never the local DB** |
 
 Typical monthly order: `/sync-library` → `/review-ratings` (if anything was rated)
 → `/recheck-predictions` → `/export-chatgpt-package`.
@@ -532,6 +533,7 @@ Most support `--dry-run`; prefer it first on anything that writes.
 | `merge-trakt-genres.ts [--check] [--tmdb a,b] [--dry-run] [--touch-updated-at]` | Merge Trakt genre tags into local genres. **Additive only**; reads every `.trakt-genres*.json` capture. TMDB's TV set cannot express Horror/Thriller/Romance/Superhero/History/Musical. `--check` reports which shows lack capture data and prints their slugs. Wired into `/predict-new-shows` Step 3b |
 | `resync-streaming.ts` | Refresh streaming availability for all non-dropped shows via JustWatch, including per-season `seasonStreaming` (`seasons=N/M` in its DONE line) |
 | `sync-progress.ts [--dry-run]` | Write episode progress (`traktAired/Completed/LastEpisode/NextEpisode/ProgressAt`) from `.trakt-progress.json`. Shows without a capture row are left alone |
+| `watch-sync.ts [--jw f] [--trakt f] [--no-backfill] [--allow-stale]` | `/sync-watches` planner. Diffs `.justwatch-episodes-*.json` against `.trakt-episodes-*.json` (captured by `scripts/browser/*-capture.js`), guards episode numbering, writes `.watch-sync-plan-<date>.json` and the generated `.watch-sync-push-{justwatch,trakt}.js` browser snippets. Refuses captures over 3h old. Never writes the DB |
 | `add-season-availability-columns.ts` | One-off idempotent migration (2026-11-04): the `seasonStreaming` + `trakt*` progress columns, and the `7plus` / `9now` service rows |
 | `delete-show.ts <tmdbId> [--confirm]` | Tombstone in `deletedShows` + remove. Dry-run by default; warns if rated |
 | `set-subscriptions.ts <slug>...` | Set subscribed services. Pass the FULL list — anything omitted is unsubscribed |
