@@ -1571,3 +1571,47 @@ Screened 194 stale predictions; kept 193 unchanged. Eight reasons cite Marvel, "
 **Stalled list:** added 8 history imports, cold 11-22 months and confirmed by the user: Curb Your Enthusiasm, The Hardacres, Van der Valk, Frasier, Kim's Convenience, Unstable, Still Up, The Super Models. The three predicted at 4★ stay out as resume candidates: It's Always Sunny, Cunk on..., Utopia.
 **Predicted:** handled by /predict-new-shows — 20 shows (above).
 **Subscriptions:** the table reads apple-tv-plus, prime-video, abc-iview, sbs-on-demand, 7plus, 9now — Disney+ is gone and Apple TV+ was added. The user confirmed the table is right, so it was left unchanged and the CLAUDE.md "Current Subscriptions" paragraph was corrected to match.
+
+## 2026-12-01 — Prediction rescan (profile changes: 2026-12-01 ×3 — family-sitcom rule retired, solo comedy graded on laughs + comfort, optimistic tie-break)
+
+Screened 194 stale predictions; kept 173 unchanged (78 of the 99 matched by a pending entry, plus 95 no entry touches). 13 shows at 3.5★ raised to 4★ as disclosed optimistic calls; 2 stalled solo comedies lowered; 2 family sitcoms flipped to solo. Full screening table: `data/prediction-batches/2026-12-01-rescan-screening.md`.
+
+| Show | Old | New | Reason for Change |
+| ---- | --- | --- | ----------------- |
+| **The Kominsky Method** | 3.5★ T | 4★ T | 2026-12-01 optimistic tie-break: 3.5→4, A Man on the Inside 4★ upside |
+| **The Residence** | 3.5★ T | 4★ T | 2026-12-01 optimistic tie-break: 3.5→4, Only Murders 4★ upside |
+| **BoJack Horseman** | 3.5★ S | 4★ S | 2026-12-01 optimistic tie-break: 3.5→4, Barry 4★ upside |
+| **Younger** | 3.5★ T | 4★ T | 2026-12-01 optimistic tie-break: 3.5→4, Nobody Wants This 4★ upside |
+| **Detectorists** | 3.5★ S | 4★ S | 2026-12-01 optimistic tie-break + solo-comedy comfort: 3.5→4, Staged 4★ upside |
+| **Small Prophets** | 3.5★ S | 4★ S | 2026-12-01 optimistic tie-break: 3.5→4, Staged 4★ upside |
+| **HIS & HERS** | 3.5★ T | 4★ T | 2026-12-01 optimistic tie-break: 3.5→4, Broadchurch 4★ upside |
+| **Blue Lights** | 3.5★ T | 4★ T | 2026-12-01 optimistic tie-break: 3.5→4, The Rookie 4.5★ upside |
+| **Hijack** | 3.5★ T | 4★ T | 2026-12-01 optimistic tie-break: 3.5→4, Bodyguard 4★ upside; drops the 24-structure claim |
+| **Outlander** | 3.5★ T | 4★ T | 2026-12-01 optimistic tie-break: 3.5→4, Bridgerton 4★ upside |
+| **Madam Secretary** | 3.5★ T | 4★ T | 2026-12-01 optimistic tie-break: 3.5→4, The Good Wife 4★ upside |
+| **A Knight of the Seven Kingdoms** | 3.5★ S | 4★ S | 2026-12-01 optimistic tie-break: 3.5→4, Game of Thrones 4★ upside |
+| **The Offer** | 3.5★ T | 4★ T | 2026-12-01 optimistic tie-break: 3.5→4, Daisy Jones 4★ upside |
+| **Rosehaven** | 4★ S | 3.5★ S | 2026-12-01 solo-comedy laughs/comfort: stalled at ep 3, 4→3.5 |
+| **Utopia** | 4★ S | 3.5★ S | 2026-12-01 solo-comedy laughs/comfort: stalled at ep 2, 4→3.5 |
+| **Somebody Somewhere** | 4★ S | 3★ T | 2026-12-01 solo-comedy rescan: matches your logged together mode + note, 4 solo→3 together |
+| **Here We Go** | 3★ T | 3★ S | 2026-12-01 family-sitcom rule retired: together→solo |
+| **The Middle** | 3★ T | 3★ S | 2026-12-01 family-sitcom rule retired: together→solo |
+| **Roseanne** | 3★ S | 3★ S | reason refresh: 2026-12-01 family-sitcom rule retired |
+| **The Rehearsal** | 4★ S | 4★ S | reason refresh: 2026-12-01 solo-comedy (cringe no lift) + optimistic disclosure |
+| **DIG** | 4★ S | 4★ S | reason refresh: 2026-12-01 solo-comedy laughs + optimistic disclosure |
+
+## 2026-12-01 — Rescan follow-up (user input + text fixes)
+
+Utopia reverted to 4★ after the user said the first two episodes were "pretty good" (a drift to other shows, not a hook failure), now disclosed as an optimistic call. Resident Alien raised: it ended after S4 with a planned finale, so the cancelled-unresolved penalty no longer applies. Seven reasons corrected: comps that cited predictions as ratings (Lioness, Tulsa King, Boardwalk Empire), a stale Night Manager rating, Deadwood's together/solo contradiction, and platform names.
+
+| Show | Old | New | Reason for Change |
+| ---- | --- | --- | ----------------- |
+| **Utopia** | 3.5★ S | 4★ S | user: first eps 'pretty good', a drift not a hook failure — 3.5→4 as an optimistic call |
+| **Resident Alien** | 3.5★ S | 4★ S | fact fix: ended after S4 with a planned finale, no unresolved penalty — 3.5→4 |
+| **Tulsa King** | 3.5★ T | 3.5★ T | text fix: 'Lioness 4★' was a prediction, not a rating — no Sheridan show is rated |
+| **Landman** | 3.5★ T | 3.5★ T | text fix: 'Lioness 4★' was a prediction, not a rating — no Sheridan show is rated |
+| **1923** | 3.5★ T | 3.5★ T | text fix: 'Tulsa King 3.5★, Lioness 4★' were predictions, not ratings |
+| **Deadwood** | 3.5★ S | 3.5★ S | text fix: old text said together for a solo call, and named a platform |
+| **Perry Mason** | 3.5★ S | 3.5★ S | text fix: 'Boardwalk Empire 3.5★' was a prediction — comps now Fargo / Better Call Saul |
+| **Race Across the World** | 3.5★ T | 3.5★ T | text fix: platform name removed |
+| **A Spy Among Friends** | 3.5★ T | 3.5★ T | text fix: The Night Manager is now 4★ (S2 lifted it), not 3.5★ |
