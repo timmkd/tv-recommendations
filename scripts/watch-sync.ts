@@ -12,6 +12,15 @@
  *    PROGRESS on Trakt (0 < completed < aired), not dropped locally, and not in
  *    data/stalled-shows.json. Finished back-catalogue stays off JustWatch.
  *    `--no-backfill` turns this off.
+ *  - The JustWatch capture only reads the tracking lists, and the lookup this
+ *    script does for an untracked show is anonymous, so it cannot see which of
+ *    that show's episodes are already seen. When there are untracked candidates
+ *    the planner stops with RESULT: CHECK-JUSTWATCH and writes
+ *    .watch-sync-check-justwatch.js, a read-only snippet that reads their seen
+ *    episodes with the user's login. Save its output to
+ *    .justwatch-untracked-<date>.json and re-run. (Found 2026-12-01: JustWatch
+ *    kept Cunk on... off every tracking list after a clean push, so each run
+ *    re-planned the five episodes it had already marked seen.)
  *  - Episodes are matched on season/episode NUMBER. A show is SKIPPED (no ops in
  *    either direction) when the numbering does not line up: an episode to push
  *    is missing on the other side, or an earlier (non-latest) season has a
@@ -25,7 +34,12 @@
  * Both must be under 3 hours old (`--allow-stale` overrides): a stale Trakt
  * capture is how a duplicate play gets pushed.
  *
+ * Optional input: .justwatch-untracked-<date>.json (the check snippet's output,
+ * same 3-hour limit; a stale one is ignored and the check is asked for again).
+ *
  * Outputs (gitignored):
+ *   .watch-sync-check-justwatch.js    only with RESULT: CHECK-JUSTWATCH; read-only,
+ *                                     run on the justwatch.com tab
  *   .watch-sync-plan-<date>.json      the full plan
  *   .watch-sync-push-justwatch.js     run on the justwatch.com tab
  *   .watch-sync-push-trakt.js         run on the app.trakt.tv tab (re-checks live
@@ -34,7 +48,7 @@
  * A push file is deleted when its side has nothing to do, so a stale one can
  * never be re-run.
  *
- * Run: npx tsx scripts/watch-sync.ts [--jw file] [--trakt file] [--no-backfill] [--allow-stale]
+ * Run: npx tsx scripts/watch-sync.ts [--jw file] [--trakt file] [--jw-untracked file] [--no-backfill] [--allow-stale]
  */
 import dotenv from 'dotenv';
 dotenv.config({ path: '.env.local' });
@@ -53,7 +67,9 @@ function fail(msg) { console.log(`RESULT: FAIL — ${msg}`); process.exit(1); }
 
 function newest(re) { return fs.readdirSync('.').filter((f) => re.test(f)).sort().pop() || null; }
 
-function load(file, kind) {
+// `optional`: a missing or stale file returns null instead of failing.
+function load(file, kind, optional = false) {
+  if (optional && (!file || !fs.existsSync(file))) return null;
   if (!file || !fs.existsSync(file)) fail(`missing ${kind} capture (expected .${kind}-<date>.json in the repo root)`);
   const raw = fs.readFileSync(file, 'utf8');
   let c;
@@ -63,6 +79,7 @@ function load(file, kind) {
   if (c.kind !== kind) fail(`${file} is not a ${kind} capture (kind=${c.kind})`);
   const ageH = (Date.now() - Date.parse(c.capturedAt)) / 36e5;
   console.log(`${kind}: ${file} (${c.shows.length} shows, ${c.errs.length} errors, captured ${ageH.toFixed(1)}h ago)`);
+  if (optional && ageH > MAX_AGE_H && !flag('--allow-stale')) { console.log(`NOTE: ignoring ${file}: ${ageH.toFixed(1)}h old (max ${MAX_AGE_H}h)`); return null; }
   if (ageH > MAX_AGE_H && !flag('--allow-stale')) fail(`${file} is ${ageH.toFixed(1)}h old (max ${MAX_AGE_H}h): re-capture both sides`);
   return c;
 }
@@ -111,6 +128,14 @@ async function main() {
   const jw = load(opt('--jw') || newest(/^\.justwatch-episodes-.*\.json$/), 'justwatch-episodes');
   const tr = load(opt('--trakt') || newest(/^\.trakt-episodes-.*\.json$/), 'trakt-episodes');
   const backfill = !flag('--no-backfill');
+  // Seen state for untracked shows, keyed by JustWatch show id: the show, or { err }.
+  const untracked = new Map();
+  const unt = load(opt('--jw-untracked') || newest(/^\.justwatch-untracked-.*\.json$/), 'justwatch-untracked', true);
+  if (unt) {
+    for (const s of unt.shows) untracked.set(s.jwId, s);
+    for (const e of unt.errs) untracked.set(e.jwId, { err: e.err });
+  }
+  const needCheck = [];
 
   const local = await db.select({ tmdbId: shows.tmdbId, title: shows.title, dropped: shows.dropped }).from(shows);
   const localBy = new Map(local.map((s) => [s.tmdbId, s]));
@@ -153,6 +178,11 @@ async function main() {
     if (!J) {
       try { J = await jwLookup(T.title, tmdb); } catch (e) { warnings.push(`JustWatch lookup failed for ${T.title}: ${e.message}`); continue; }
       if (!J) { notOnJustWatch.push({ tmdb, title }); continue; }
+      // The anonymous lookup has no seen state: take the episodes from the check.
+      const checked = untracked.get(J.jwId);
+      if (!checked) { needCheck.push({ tmdb, title: J.title, jwId: J.jwId }); continue; }
+      if (checked.err) { warnings.push(`JustWatch seen-state check failed for ${J.title}: ${checked.err} (show skipped)`); continue; }
+      J = { ...J, seasons: checked.seasons };
     }
 
     // JustWatch side
@@ -228,6 +258,22 @@ async function main() {
     table.push(`| ${title} | ${J.list}${newlyTracked ? ' → add' : ''} | ${jwNeeds.length ? `+${jwNeeds.length} (${span(jwNeeds)})` : ''} | ${traktNeeds.length ? `+${traktNeeds.length} (${span(traktNeeds)})` : ''} |`);
   }
 
+  const jwFile = '.watch-sync-push-justwatch.js', trFile = '.watch-sync-push-trakt.js', checkFile = '.watch-sync-check-justwatch.js';
+
+  // ---- untracked shows whose seen episodes are unknown: no plan until they are read
+  if (needCheck.length) {
+    for (const f of [jwFile, trFile]) if (fs.existsSync(f)) fs.unlinkSync(f); // never leave an older plan's push runnable
+    fs.writeFileSync(checkFile, justwatchCheckSource(needCheck));
+    for (const w of warnings) console.log(`WARNING: ${w}`);
+    console.log(`\nNEEDS A JUSTWATCH CHECK (in progress on Trakt, not on a JustWatch tracking list; reading their seen episodes needs the login):`);
+    for (const s of needCheck) console.log(`  ${s.title} [${s.tmdb}] ${s.jwId}`);
+    console.log(`\nCHECK_FILE: ${checkFile}`);
+    console.log(`SUMMARY: needCheck=${needCheck.length} warnings=${warnings.length}`);
+    console.log(`RESULT: CHECK-JUSTWATCH — run ${checkFile} on the justwatch.com tab, save it to .justwatch-untracked-${TODAY}.json, then re-run this planner`);
+    process.exit(0);
+  }
+  if (fs.existsSync(checkFile)) fs.unlinkSync(checkFile);
+
   // ---- report
   for (const w of warnings) console.log(`WARNING: ${w}`);
   console.log(`\n| Show | JustWatch list | → JustWatch | → Trakt |\n|---|---|---|---|`);
@@ -243,7 +289,6 @@ async function main() {
   fs.writeFileSync(planFile, JSON.stringify(plan, null, 2));
 
   const pushFiles = [];
-  const jwFile = '.watch-sync-push-justwatch.js', trFile = '.watch-sync-push-trakt.js';
   if (toJustWatch.length) {
     fs.writeFileSync(jwFile, justwatchPushSource(toJustWatch.map(({ tmdb, title, track, ids }) => ({ tmdb, title, track, ids })), planFile));
     pushFiles.push(jwFile);
@@ -261,6 +306,49 @@ async function main() {
   console.log(`SUMMARY: toJustWatch=${jwEps} eps/${toJustWatch.length} shows (${added} newly tracked, ${toJustWatch.reduce((n, s) => n + s.ids.length, 0)} calls) toTrakt=${trEps} eps/${toTrakt.length} shows skipped=${skipped.length} notOnJustWatch=${notOnJustWatch.length} warnings=${warnings.length}`);
   console.log('RESULT: OK');
   process.exit(0);
+}
+
+function justwatchCheckSource(list) {
+  return `// GENERATED by scripts/watch-sync.ts — do not edit, re-run the planner.
+// Run on a logged-in justwatch.com tab. READ-ONLY. Reads the seen episodes of shows
+// that are not on any TV Show Tracking list, which the capture cannot see.
+// Save the output to <repo root>/.justwatch-untracked-<YYYY-MM-DD>.json.
+async () => {
+  const SHOWS = ${JSON.stringify(list)};
+  let u = null; try { u = JSON.parse(localStorage['jw/user'] || 'null'); } catch (e) {}
+  const token = u && (u.accessToken || (u.user && u.user.accessToken));
+  if (!token) return { error: 'no jw/user accessToken: not logged in to justwatch.com' };
+  const H = { 'content-type': 'application/json', authorization: 'Bearer ' + token, 'app-version': '4.1.0-web-web', 'device-id': u.jwId || '' };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const gql = async (query, variables) => {
+    for (let a = 0; a < 4; a++) {
+      const r = await fetch('https://apis.justwatch.com/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query, variables }) });
+      if (r.status === 401 || r.status === 403) throw new Error('AUTH ' + r.status);
+      if (r.status === 429 || r.status >= 500) { await sleep(1500 * (a + 1)); continue; }
+      const j = await r.json();
+      if (j.errors) throw new Error(JSON.stringify(j.errors[0]).slice(0, 300));
+      return j.data;
+    }
+    throw new Error('retries exhausted');
+  };
+  const EPQ = 'query E($id: ID!) { node(id: $id) { ... on Show { seasons { id content(country: AU, language: "en") { seasonNumber } episodes { id seenlistEntry { createdAt } content(country: AU, language: "en") { episodeNumber isReleased } } } } } }';
+  const shows = [], errs = [];
+  for (const s of SHOWS) {
+    try {
+      const node = (await gql(EPQ, { id: s.jwId })).node;
+      shows.push({ jwId: s.jwId, tmdb: s.tmdb, title: s.title, seasons: (node && node.seasons || []).map((se) => ({
+        jwId: se.id, n: se.content.seasonNumber,
+        eps: (se.episodes || []).map((ep) => [ep.id, ep.content.episodeNumber, ep.content.isReleased ? 1 : 0, ep.seenlistEntry ? ep.seenlistEntry.createdAt : null]),
+      })) });
+    } catch (e) {
+      const msg = String(e && e.message || e);
+      if (msg.startsWith('AUTH')) return { error: 'token rejected (' + msg + '): reload the justwatch.com tab and run again' };
+      errs.push({ jwId: s.jwId, title: s.title, err: msg });
+    }
+  }
+  return { kind: 'justwatch-untracked', capturedAt: new Date().toISOString(), country: 'AU', shows, errs };
+}
+`;
 }
 
 function justwatchPushSource(ops, planFile) {

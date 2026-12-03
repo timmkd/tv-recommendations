@@ -64,6 +64,18 @@ npx tsx scripts/watch-sync.ts
 It refuses captures older than 3 hours. Re-capture rather than pass
 `--allow-stale`: a stale Trakt capture is how a duplicate play gets pushed.
 
+**If it prints `RESULT: CHECK-JUSTWATCH`:** some shows in progress on Trakt are on no
+JustWatch tracking list, and reading their seen episodes needs the login. On the
+justwatch.com tab, `evaluate_script` with:
+
+- `sourcePath`: `$REPO/.watch-sync-check-justwatch.js` (read-only)
+- `filePath`: `$REPO/.justwatch-untracked-$TODAY.json`
+
+`{"error": "token rejected…"}` → reload the tab once and retry, then STOP. Then re-run
+`npx tsx scripts/watch-sync.ts`. It must now print `RESULT: OK`; a second
+`CHECK-JUSTWATCH` → STOP and show the output. This happens on most runs (every new
+backfill candidate needs it), so it is not an error.
+
 Read the table, the `SKIPPED` and `NOT ON JUSTWATCH` sections, and the `SUMMARY:`
 line. If `toJustWatch=0` and `toTrakt=0`, report "already in sync" (plus any skipped
 shows) and stop here.
@@ -99,7 +111,10 @@ the snippets. Report it with the show names; do NOT push a second time.
 every episode of an *ended* show seen, JustWatch takes the show off all three tracking
 lists by itself (first run 2026-11-12: Veep, Parenthood, The Bear). Its episodes stay
 seen (`seenState.progress` 100). So the re-capture can hold fewer new shows than the
-push tracked. Only returning series stay on CAUGHT_UP.
+push tracked. Only returning series stay on CAUGHT_UP. A part-watched ended show can
+drop off too (Cunk on..., 2026-12-01: S2 seen, S1 not, tracked by the push, on no list
+afterwards). The planner's `CHECK-JUSTWATCH` step reads such shows' seen episodes, so
+they verify as in sync rather than being re-planned every run.
 
 **Expected: a single show's episode read can fail on JustWatch's side**, e.g.
 `resolver.findMergedTitle: no merge target found for tss…` (True Detective,
@@ -129,6 +144,8 @@ Verify: <in sync | what is still pending>
   country})` takes an Episode (`tse…`), Season (`tss…`) or Show (`ts…`) id, and
   **`country` is required**. `setInTvShowTracking(input:{id, state})` adds a show.
   Lists: `tvShowTracking(viewType: CONTINUE_WATCHING|NOT_STARTED|CAUGHT_UP)`.
+  `seenlistEntry` on an episode needs the login: the planner's own lookup of an
+  untracked show is anonymous, which is why it hands seen state to the check snippet.
 - Trakt: the same `apiz.trakt.tv` session as `/sync-library`. Writes go to
   `POST /sync/history`. History is a **play log**, so the push snippet re-reads live
   progress and drops any episode already watched before posting.
