@@ -84,7 +84,7 @@ export default function RTScores({
   if (loading) {
     return (
       <div className={`flex gap-1 ${size === 'sm' ? 'text-xs' : 'text-sm'}`}>
-        <span className="text-gray-500">Loading RT...</span>
+        <span className="text-ink-500">Loading RT...</span>
       </div>
     );
   }
@@ -107,13 +107,13 @@ export default function RTScores({
           <span className={criticsScore >= 60 ? 'text-red-400' : 'text-green-400'}>
             {criticsScore >= 60 ? '🍅' : '🟢'}
           </span>
-          <span className="text-gray-300">{criticsScore}%</span>
+          <span className="text-ink-300">{criticsScore}%</span>
         </div>
       )}
       {audienceScore !== undefined && (
         <div className="flex items-center gap-0.5" title="Popcornmeter (Audience)">
           <span>🍿</span>
-          <span className="text-gray-300">{audienceScore}%</span>
+          <span className="text-ink-300">{audienceScore}%</span>
         </div>
       )}
     </>

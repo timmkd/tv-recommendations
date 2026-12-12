@@ -83,7 +83,7 @@ export default function RecommendationCard({
             />
           ) : (
             <div className="w-full h-full bg-gray-700 flex items-center justify-center">
-              <span className="text-gray-500 text-xs text-center px-2">{rec.title}</span>
+              <span className="text-ink-500 text-xs text-center px-2">{rec.title}</span>
             </div>
           )}
         </div>
@@ -94,7 +94,7 @@ export default function RecommendationCard({
             <div>
               <h3 className="text-lg font-semibold">
                 {rec.title}
-                {rec.year && <span className="text-gray-400 font-normal ml-2">({rec.year})</span>}
+                {rec.year && <span className="text-ink-400 font-normal ml-2">({rec.year})</span>}
               </h3>
               {rec.predictedRating && (
                 <div className="text-sm text-yellow-400 mt-0.5">
@@ -116,7 +116,7 @@ export default function RecommendationCard({
             />
           </div>
 
-          <p className="text-gray-300 text-sm mb-3 line-clamp-3">{rec.reason}</p>
+          <p className="text-ink-300 text-sm mb-3 line-clamp-3">{rec.reason}</p>
 
           {rec.streamingServices.length > 0 && (
             <div className="flex flex-wrap gap-1 mb-3">
@@ -147,13 +147,13 @@ export default function RecommendationCard({
                     <button
                       onClick={handleAddToWatchlist}
                       disabled={saving}
-                      className="bg-blue-600 hover:bg-blue-500 disabled:bg-gray-600 px-3 py-1 rounded text-sm"
+                      className="bg-accent text-on-accent hover:bg-accent-hover disabled:bg-gray-600 disabled:text-ink-500 px-3 py-1 rounded text-sm"
                     >
                       {saving ? 'Adding...' : 'Add to Watchlist'}
                     </button>
                     <button
                       onClick={() => setShowNotes(false)}
-                      className="text-gray-400 hover:text-gray-300 px-2 py-1 text-sm"
+                      className="text-ink-400 hover:text-ink-300 px-2 py-1 text-sm"
                     >
                       Cancel
                     </button>

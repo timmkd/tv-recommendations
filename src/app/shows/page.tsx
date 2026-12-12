@@ -9,9 +9,9 @@ import RTScores from '@/components/RTScores';
 import Tooltip from '@/components/Tooltip';
 
 const STATUS_LABELS: Record<ShowStatus, { label: string; color: string }> = {
-  watching: { label: 'Watching', color: 'bg-blue-600' },
-  completed: { label: 'Completed', color: 'bg-green-600' },
-  watchlist: { label: 'Watchlist', color: 'bg-yellow-600' }
+  watching: { label: 'Watching', color: 'bg-blue-600 text-white' },
+  completed: { label: 'Completed', color: 'bg-green-600 text-white' },
+  watchlist: { label: 'Watchlist', color: 'bg-yellow-600 text-white' }
 };
 
 // Badge for a card. `completed` covers two cases the stored status does not
@@ -20,7 +20,7 @@ const STATUS_LABELS: Record<ShowStatus, { label: string; color: string }> = {
 function statusBadge(show: Show): { label: string; color: string } {
   if (!show.status) return { label: 'Removed', color: 'bg-gray-600' };
   if (show.status === 'completed' && show.showStatus && show.showStatus !== 'Ended' && show.showStatus !== 'Canceled') {
-    return { label: 'Caught up', color: 'bg-emerald-800 ring-1 ring-emerald-400/60' };
+    return { label: 'Caught up', color: 'bg-emerald-700 text-white ring-1 ring-emerald-400/60' };
   }
   return STATUS_LABELS[show.status];
 }
@@ -656,7 +656,7 @@ function ShowsContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 text-white p-3 sm:p-8">
+      <div className="min-h-screen bg-page text-ink p-3 sm:p-8">
         <div className="max-w-6xl mx-auto">
           <header className="flex justify-between items-center mb-4 sm:mb-8">
             <div>
@@ -692,12 +692,12 @@ function ShowsContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-3 sm:p-8">
+    <div className="min-h-screen bg-page text-ink p-3 sm:p-8">
       {/* Background sync indicator */}
       {syncingTrakt && (
-        <div className="fixed top-14 sm:top-4 right-2 sm:right-4 bg-gray-800 border border-gray-700 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 shadow-lg z-50">
+        <div className="fixed top-14 sm:top-4 right-2 sm:right-4 bg-gray-800 glass-blur border border-gray-700 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 shadow-lg z-50">
           <div className="w-3 h-3 sm:w-4 sm:h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-          <span className="text-xs sm:text-sm text-gray-300">Syncing...</span>
+          <span className="text-xs sm:text-sm text-ink-300">Syncing...</span>
         </div>
       )}
 
@@ -707,7 +707,7 @@ function ShowsContent() {
           <div className="flex justify-between items-center mb-2 sm:mb-0">
             <div>
               <h1 className="text-xl sm:text-3xl font-bold">My Shows</h1>
-              <p className="text-xs sm:text-base text-gray-400">{filtered.length} shows</p>
+              <p className="text-xs sm:text-base text-ink-400">{filtered.length} shows</p>
             </div>
             {/* Desktop action buttons */}
             <div className="hidden sm:flex items-center gap-3">
@@ -715,7 +715,7 @@ function ShowsContent() {
                 <button
                   onClick={fetchMissingPosters}
                   disabled={fetchingPosters}
-                  className="bg-cyan-700 hover:bg-cyan-600 disabled:bg-gray-700 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
+                  className="bg-cyan-700 hover:bg-cyan-600 text-white disabled:bg-gray-700 disabled:text-ink-500 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
                 >
                   🖼️ {fetchingPosters ? 'Fetching...' : `Posters (${showsNeedingPostersCount})`}
                 </button>
@@ -724,7 +724,7 @@ function ShowsContent() {
                 <button
                   onClick={fetchStreaming}
                   disabled={fetchingStreaming}
-                  className="bg-purple-700 hover:bg-purple-600 disabled:bg-gray-700 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
+                  className="bg-purple-700 hover:bg-purple-600 text-white disabled:bg-gray-700 disabled:text-ink-500 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
                 >
                   📺 {fetchingStreaming ? 'Fetching...' : `Streaming (${showsNeedingStreaming})`}
                 </button>
@@ -733,7 +733,7 @@ function ShowsContent() {
                 <button
                   onClick={fetchRTScores}
                   disabled={fetchingRT}
-                  className="bg-red-700 hover:bg-red-600 disabled:bg-gray-700 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
+                  className="bg-red-700 hover:bg-red-600 text-white disabled:bg-gray-700 disabled:text-ink-500 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
                 >
                   🍅 {fetchingRT ? 'Fetching...' : `Fetch RT (${showsNeedingRTCount})`}
                 </button>
@@ -741,7 +741,7 @@ function ShowsContent() {
               <button
                 onClick={refreshFromTrakt}
                 disabled={refreshingTrakt}
-                className="bg-green-700 hover:bg-green-600 disabled:bg-gray-700 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
+                className="bg-green-700 hover:bg-green-600 text-white disabled:bg-gray-700 disabled:text-ink-500 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
                 title="Refresh shows and watch progress from Trakt"
               >
                 🔄 {refreshingTrakt ? 'Syncing...' : 'Sync Trakt'}
@@ -749,14 +749,14 @@ function ShowsContent() {
               <button
                 onClick={syncProgress}
                 disabled={syncingProgress}
-                className="bg-yellow-700 hover:bg-yellow-600 disabled:bg-gray-700 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
+                className="bg-yellow-700 hover:bg-yellow-600 text-white disabled:bg-gray-700 disabled:text-ink-500 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
                 title="Sync watching/completed status from Trakt (slow)"
               >
                 📊 {syncingProgress ? 'Syncing...' : 'Sync Progress'}
               </button>
               <Link
                 href="/add"
-                className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg font-medium"
+                className="bg-accent text-on-accent hover:bg-accent-hover px-4 py-2 rounded-lg font-medium"
               >
                 + Add Show
               </Link>
@@ -767,7 +767,7 @@ function ShowsContent() {
                 <button
                   onClick={fetchStreaming}
                   disabled={fetchingStreaming}
-                  className="bg-purple-700 hover:bg-purple-600 disabled:bg-gray-700 px-2 py-1.5 rounded text-xs font-medium"
+                  className="bg-purple-700 hover:bg-purple-600 text-white disabled:bg-gray-700 disabled:text-ink-500 px-2 py-1.5 rounded text-xs font-medium"
                   title="Fetch streaming"
                 >
                   📺 {showsNeedingStreaming}
@@ -777,7 +777,7 @@ function ShowsContent() {
                 <button
                   onClick={fetchRTScores}
                   disabled={fetchingRT}
-                  className="bg-red-700 hover:bg-red-600 disabled:bg-gray-700 px-2 py-1.5 rounded text-xs font-medium"
+                  className="bg-red-700 hover:bg-red-600 text-white disabled:bg-gray-700 disabled:text-ink-500 px-2 py-1.5 rounded text-xs font-medium"
                   title="Fetch RT scores"
                 >
                   🍅 {showsNeedingRTCount}
@@ -786,7 +786,7 @@ function ShowsContent() {
               <button
                 onClick={refreshFromTrakt}
                 disabled={refreshingTrakt}
-                className="bg-green-700 hover:bg-green-600 disabled:bg-gray-700 px-2 py-1.5 rounded text-xs font-medium"
+                className="bg-green-700 hover:bg-green-600 text-white disabled:bg-gray-700 disabled:text-ink-500 px-2 py-1.5 rounded text-xs font-medium"
                 title="Sync Trakt"
               >
                 🔄
@@ -794,14 +794,14 @@ function ShowsContent() {
               <button
                 onClick={syncProgress}
                 disabled={syncingProgress}
-                className="bg-yellow-700 hover:bg-yellow-600 disabled:bg-gray-700 px-2 py-1.5 rounded text-xs font-medium"
+                className="bg-yellow-700 hover:bg-yellow-600 text-white disabled:bg-gray-700 disabled:text-ink-500 px-2 py-1.5 rounded text-xs font-medium"
                 title="Sync watching/completed status"
               >
                 📊
               </button>
               <Link
                 href="/add"
-                className="bg-blue-600 hover:bg-blue-500 px-2 py-1.5 rounded text-xs font-medium"
+                className="bg-accent text-on-accent hover:bg-accent-hover px-2 py-1.5 rounded text-xs font-medium"
               >
                 +
               </Link>
@@ -861,10 +861,10 @@ function ShowsContent() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search..."
-                className="w-28 sm:w-48 bg-gray-800 border border-gray-700 rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 pl-7 sm:pl-8 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                className="w-28 sm:w-48 bg-gray-800 border border-gray-700 rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 pl-7 sm:pl-8 text-xs sm:text-sm text-ink placeholder-ink-500 focus:outline-none focus:border-blue-500"
               />
               <svg
-                className="absolute left-2 sm:left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 sm:w-3.5 sm:h-3.5 text-gray-500"
+                className="absolute left-2 sm:left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 sm:w-3.5 sm:h-3.5 text-ink-500"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -874,7 +874,7 @@ function ShowsContent() {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 text-xs"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-300 text-xs"
                 >
                   ✕
                 </button>
@@ -887,7 +887,7 @@ function ShowsContent() {
             <Link
               href={buildFilterUrl({ statuses: null, unrated: false, rated: false, unpredicted: false })}
               className={`px-2 sm:px-2.5 py-1 rounded text-xs sm:text-sm whitespace-nowrap ${
-                statusFilters.length === 0 && !unratedFilter && !ratedFilter && !unpredictedFilter ? 'bg-blue-600' : 'bg-gray-700 hover:bg-gray-600'
+                statusFilters.length === 0 && !unratedFilter && !ratedFilter && !unpredictedFilter ? 'bg-accent text-on-accent' : 'bg-gray-700 hover:bg-gray-600'
               }`}
             >
               All
@@ -901,7 +901,7 @@ function ShowsContent() {
                   key={status}
                   href={buildFilterUrl({ statuses: next })}
                   className={`px-2 sm:px-2.5 py-1 rounded text-xs sm:text-sm whitespace-nowrap ${
-                    isActive ? 'bg-blue-600' : 'bg-gray-700 hover:bg-gray-600'
+                    isActive ? 'bg-accent text-on-accent' : 'bg-gray-700 hover:bg-gray-600'
                   }`}
                 >
                   {STATUS_LABELS[status].label}
@@ -915,7 +915,7 @@ function ShowsContent() {
             <Link
               href={buildFilterUrl({ bookmarked: !bookmarkedFilter })}
               className={`px-2 sm:px-2.5 py-1 rounded text-xs sm:text-sm whitespace-nowrap flex items-center gap-1 ${
-                bookmarkedFilter ? 'bg-amber-500 text-gray-900' : 'bg-gray-700 hover:bg-gray-600'
+                bookmarkedFilter ? 'bg-amber-500 text-black' : 'bg-gray-700 hover:bg-gray-600'
               }`}
               title="Show only bookmarked shows"
             >
@@ -929,7 +929,7 @@ function ShowsContent() {
             <Link
               href={buildFilterUrl({ unrated: !unratedFilter, rated: false })}
               className={`px-2 sm:px-2.5 py-1 rounded text-xs sm:text-sm whitespace-nowrap ${
-                unratedFilter ? 'bg-yellow-600' : 'bg-gray-700 hover:bg-gray-600'
+                unratedFilter ? 'bg-yellow-600 text-white' : 'bg-gray-700 hover:bg-gray-600'
               }`}
             >
               Unrated
@@ -938,7 +938,7 @@ function ShowsContent() {
             <Link
               href={buildFilterUrl({ unrated: false, rated: !ratedFilter })}
               className={`px-2 sm:px-2.5 py-1 rounded text-xs sm:text-sm whitespace-nowrap ${
-                ratedFilter ? 'bg-teal-600' : 'bg-gray-700 hover:bg-gray-600'
+                ratedFilter ? 'bg-teal-600 text-white' : 'bg-gray-700 hover:bg-gray-600'
               }`}
             >
               Rated
@@ -946,7 +946,7 @@ function ShowsContent() {
             <Link
               href={buildFilterUrl({ unpredicted: !unpredictedFilter })}
               className={`px-2 sm:px-2.5 py-1 rounded text-xs sm:text-sm whitespace-nowrap ${
-                unpredictedFilter ? 'bg-purple-600' : 'bg-gray-700 hover:bg-gray-600'
+                unpredictedFilter ? 'bg-purple-600 text-white' : 'bg-gray-700 hover:bg-gray-600'
               }`}
             >
               Unpredicted
@@ -955,7 +955,7 @@ function ShowsContent() {
               <Link
                 href={buildFilterUrl({ hidden: !showHidden })}
                 className={`px-2 sm:px-2.5 py-1 rounded text-xs sm:text-sm whitespace-nowrap ${
-                  showHidden ? 'bg-orange-600' : 'bg-gray-700 hover:bg-gray-600'
+                  showHidden ? 'bg-orange-600 text-white' : 'bg-gray-700 hover:bg-gray-600'
                 }`}
               >
                 Hidden ({hiddenCount})
@@ -975,7 +975,7 @@ function ShowsContent() {
               <Link
                 href={buildFilterUrl({ removed: !showRemoved })}
                 className={`px-2 sm:px-2.5 py-1 rounded text-xs sm:text-sm whitespace-nowrap ${
-                  showRemoved ? 'bg-amber-700' : 'bg-gray-700 hover:bg-gray-600'
+                  showRemoved ? 'bg-amber-700 text-white' : 'bg-gray-700 hover:bg-gray-600'
                 }`}
               >
                 Removed ({removedCount})
@@ -1004,7 +1004,7 @@ function ShowsContent() {
                 <Link
                   href={buildFilterUrl({ streaming: null })}
                   className={`px-2 py-1 rounded text-xs ${
-                    streamingFilters.length === 0 ? 'bg-purple-600' : 'bg-gray-700 hover:bg-gray-600'
+                    streamingFilters.length === 0 ? 'bg-purple-600 text-white' : 'bg-gray-700 hover:bg-gray-600'
                   }`}
                 >
                   All
@@ -1012,7 +1012,7 @@ function ShowsContent() {
                 <Link
                   href={buildFilterUrl({ streaming: streamingFilters.includes('none') ? null : ['none'] })}
                   className={`px-2 py-1 rounded text-xs ${
-                    streamingFilters.includes('none') ? 'bg-red-600' : 'bg-gray-700 hover:bg-gray-600'
+                    streamingFilters.includes('none') ? 'bg-red-600 text-white' : 'bg-gray-700 hover:bg-gray-600'
                   }`}
                   title="Shows with no streaming service"
                 >
@@ -1030,7 +1030,7 @@ function ShowsContent() {
                       href={buildFilterUrl({ streaming: newFilters.length > 0 ? newFilters : null })}
                       className={`px-1.5 py-1 rounded-md flex items-center transition-all ${
                         isActive
-                          ? 'ring-2 ring-white bg-gray-700'
+                          ? 'ring-2 ring-ink bg-gray-700'
                           : service.isSubscribed
                             ? 'bg-gray-800 hover:bg-gray-700'
                             : 'bg-gray-800/50 hover:bg-gray-700 opacity-50'
@@ -1057,7 +1057,7 @@ function ShowsContent() {
                 <Link
                   href={buildFilterUrl({ streaming: streamingFilters.includes('none') ? null : ['none'] })}
                   className={`px-1.5 py-0.5 rounded text-[10px] ${
-                    streamingFilters.includes('none') ? 'bg-red-600' : 'bg-gray-700 hover:bg-gray-600'
+                    streamingFilters.includes('none') ? 'bg-red-600 text-white' : 'bg-gray-700 hover:bg-gray-600'
                   }`}
                   title="No platform"
                 >
@@ -1075,7 +1075,7 @@ function ShowsContent() {
                       href={buildFilterUrl({ streaming: newFilters.length > 0 ? newFilters : null })}
                       className={`p-0.5 rounded-md flex items-center transition-all ${
                         isActive
-                          ? 'ring-2 ring-white'
+                          ? 'ring-2 ring-ink'
                           : service.isSubscribed
                             ? ''
                             : 'opacity-50'
@@ -1098,11 +1098,11 @@ function ShowsContent() {
 
             {/* Watch Preference */}
             <div className="flex items-center gap-1 sm:gap-1.5">
-              <span className="text-[10px] sm:text-xs text-gray-500 hidden sm:inline">Watch:</span>
+              <span className="text-[10px] sm:text-xs text-ink-500 hidden sm:inline">Watch:</span>
               <Link
                 href={buildFilterUrl({ watchpref: null })}
                 className={`px-1.5 sm:px-2 py-1 rounded text-[10px] sm:text-xs ${
-                  !watchPrefFilter ? 'bg-teal-600' : 'bg-gray-700 hover:bg-gray-600'
+                  !watchPrefFilter ? 'bg-teal-600 text-white' : 'bg-gray-700 hover:bg-gray-600'
                 }`}
               >
                 All
@@ -1110,7 +1110,7 @@ function ShowsContent() {
               <Link
                 href={buildFilterUrl({ watchpref: watchPrefFilter === 'solo' ? null : 'solo' })}
                 className={`px-1.5 sm:px-2 py-1 rounded text-[10px] sm:text-xs ${
-                  watchPrefFilter === 'solo' ? 'bg-blue-600' : 'bg-gray-700 hover:bg-gray-600'
+                  watchPrefFilter === 'solo' ? 'bg-blue-600 text-white' : 'bg-gray-700 hover:bg-gray-600'
                 }`}
               >
                 Solo
@@ -1118,7 +1118,7 @@ function ShowsContent() {
               <Link
                 href={buildFilterUrl({ watchpref: watchPrefFilter === 'together' ? null : 'together' })}
                 className={`px-1.5 sm:px-2 py-1 rounded text-[10px] sm:text-xs ${
-                  watchPrefFilter === 'together' ? 'bg-pink-600' : 'bg-gray-700 hover:bg-gray-600'
+                  watchPrefFilter === 'together' ? 'bg-pink-600 text-white' : 'bg-gray-700 hover:bg-gray-600'
                 }`}
               >
                 Together
@@ -1133,7 +1133,7 @@ function ShowsContent() {
                   const url = buildFilterUrl({ sort: e.target.value as SortOption });
                   window.location.href = url;
                 }}
-                className="bg-gray-800 border border-gray-700 rounded-lg px-1.5 sm:px-2 py-1 text-[10px] sm:text-xs text-white focus:outline-none focus:border-blue-500 cursor-pointer"
+                className="bg-gray-800 border border-gray-700 rounded-lg px-1.5 sm:px-2 py-1 text-[10px] sm:text-xs text-ink focus:outline-none focus:border-blue-500 cursor-pointer"
               >
                 {SORT_OPTIONS.map(option => (
                   <option key={option.value} value={option.value}>
@@ -1146,7 +1146,7 @@ function ShowsContent() {
                 <Link
                   href={buildFilterUrl({ view: 'grid' })}
                   className={`p-1 sm:p-1.5 rounded transition-colors ${
-                    viewParam === 'grid' ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-white hover:bg-gray-700'
+                    viewParam === 'grid' ? 'bg-accent text-on-accent' : 'text-ink-400 hover:text-ink hover:bg-gray-700'
                   }`}
                   title="Grid view"
                 >
@@ -1157,7 +1157,7 @@ function ShowsContent() {
                 <Link
                   href={buildFilterUrl({ view: 'list' })}
                   className={`p-1 sm:p-1.5 rounded transition-colors ${
-                    viewParam === 'list' ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-white hover:bg-gray-700'
+                    viewParam === 'list' ? 'bg-accent text-on-accent' : 'text-ink-400 hover:text-ink hover:bg-gray-700'
                   }`}
                   title="List view"
                 >
@@ -1179,11 +1179,11 @@ function ShowsContent() {
                 <thead className="bg-gray-900 sticky top-0">
                   <tr>
                     <th className="px-2 py-3 w-8"></th>
-                    <th className="px-2 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider w-12"></th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    <th className="px-2 py-3 text-left text-xs font-medium text-ink-400 uppercase tracking-wider w-12"></th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-ink-400 uppercase tracking-wider">
                       <Link
                         href={buildFilterUrl({ sort: sortParam === 'title' ? 'title-desc' : 'title', view: 'list' })}
-                        className="flex items-center gap-1 hover:text-white"
+                        className="flex items-center gap-1 hover:text-ink"
                       >
                         Title
                         {(sortParam === 'title' || sortParam === 'title-desc') && (
@@ -1191,10 +1191,10 @@ function ShowsContent() {
                         )}
                       </Link>
                     </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden sm:table-cell">
+                    <th className="px-3 py-3 text-left text-xs font-medium text-ink-400 uppercase tracking-wider hidden sm:table-cell">
                       <Link
                         href={buildFilterUrl({ sort: sortParam === 'year' ? 'year-asc' : 'year', view: 'list' })}
-                        className="flex items-center gap-1 hover:text-white"
+                        className="flex items-center gap-1 hover:text-ink"
                       >
                         Year
                         {(sortParam === 'year' || sortParam === 'year-asc') && (
@@ -1202,45 +1202,45 @@ function ShowsContent() {
                         )}
                       </Link>
                     </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    <th className="px-3 py-3 text-left text-xs font-medium text-ink-400 uppercase tracking-wider">Status</th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-ink-400 uppercase tracking-wider">
                       <Link
                         href={buildFilterUrl({ sort: 'rating', view: 'list' })}
-                        className="flex items-center gap-1 hover:text-white"
+                        className="flex items-center gap-1 hover:text-ink"
                       >
                         Rating
                         {sortParam === 'rating' && <span>↓</span>}
                       </Link>
                     </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden md:table-cell">
+                    <th className="px-3 py-3 text-left text-xs font-medium text-ink-400 uppercase tracking-wider hidden md:table-cell">
                       <Link
                         href={buildFilterUrl({ sort: 'predicted', view: 'list' })}
-                        className="flex items-center gap-1 hover:text-white"
+                        className="flex items-center gap-1 hover:text-ink"
                       >
                         Predicted
                         {sortParam === 'predicted' && <span>↓</span>}
                       </Link>
                     </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden lg:table-cell">
+                    <th className="px-3 py-3 text-left text-xs font-medium text-ink-400 uppercase tracking-wider hidden lg:table-cell">
                       <Link
                         href={buildFilterUrl({ sort: 'rt-critics', view: 'list' })}
-                        className="flex items-center gap-1 hover:text-white"
+                        className="flex items-center gap-1 hover:text-ink"
                       >
                         🍅
                         {sortParam === 'rt-critics' && <span>↓</span>}
                       </Link>
                     </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden lg:table-cell">
+                    <th className="px-3 py-3 text-left text-xs font-medium text-ink-400 uppercase tracking-wider hidden lg:table-cell">
                       <Link
                         href={buildFilterUrl({ sort: 'rt-audience', view: 'list' })}
-                        className="flex items-center gap-1 hover:text-white"
+                        className="flex items-center gap-1 hover:text-ink"
                       >
                         🍿
                         {sortParam === 'rt-audience' && <span>↓</span>}
                       </Link>
                     </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden sm:table-cell">Streaming</th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden md:table-cell">Watch</th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-ink-400 uppercase tracking-wider hidden sm:table-cell">Streaming</th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-ink-400 uppercase tracking-wider hidden md:table-cell">Watch</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-700">
@@ -1256,7 +1256,7 @@ function ShowsContent() {
                         <td className="px-2 py-2">
                           <button
                             onClick={(e) => toggleBookmark(e, show)}
-                            className={show.bookmarked ? 'text-amber-400 hover:text-amber-300' : 'text-gray-600 hover:text-gray-300'}
+                            className={show.bookmarked ? 'text-amber-400 hover:text-amber-300' : 'text-ink-600 hover:text-ink-300'}
                             title={show.bookmarked ? 'Remove bookmark' : 'Bookmark'}
                             aria-label={show.bookmarked ? 'Remove bookmark' : 'Bookmark'}
                           >
@@ -1278,22 +1278,22 @@ function ShowsContent() {
                         {/* Title */}
                         <td className="px-3 py-2">
                           <div className="flex items-center gap-2">
-                            <span className="font-medium text-white hover:text-blue-400">{show.title}</span>
+                            <span className="font-medium text-ink hover:text-blue-400">{show.title}</span>
                             {show.numberOfSeasons && (
-                              <span className="text-xs text-gray-500">{show.numberOfSeasons}S</span>
+                              <span className="text-xs text-ink-500">{show.numberOfSeasons}S</span>
                             )}
                           </div>
                           {show.predictedRatingReason && (
-                            <div className="text-xs text-gray-500 truncate max-w-xs hidden sm:block" title={show.predictedRatingReason}>
+                            <div className="text-xs text-ink-500 truncate max-w-xs hidden sm:block" title={show.predictedRatingReason}>
                               {show.predictedRatingReason.length > 60
                                 ? show.predictedRatingReason.slice(0, 60) + '...'
                                 : show.predictedRatingReason}
                             </div>
                           )}
-                          <div className="text-xs text-gray-500 sm:hidden">{show.year}</div>
+                          <div className="text-xs text-ink-500 sm:hidden">{show.year}</div>
                         </td>
                         {/* Year */}
-                        <td className="px-3 py-2 text-gray-400 text-sm hidden sm:table-cell">{show.year}</td>
+                        <td className="px-3 py-2 text-ink-400 text-sm hidden sm:table-cell">{show.year}</td>
                         {/* Status */}
                         <td className="px-3 py-2">
                           <span className={`px-2 py-0.5 rounded text-xs ${statusBadge(show).color}`}>
@@ -1305,7 +1305,7 @@ function ShowsContent() {
                           {show.rating ? (
                             <span className="text-yellow-400 font-medium">{show.rating}★</span>
                           ) : (
-                            <span className="text-gray-600">-</span>
+                            <span className="text-ink-600">-</span>
                           )}
                         </td>
                         {/* Predicted */}
@@ -1315,7 +1315,7 @@ function ShowsContent() {
                               <span className="text-purple-400 cursor-help">{show.predictedRating}★</span>
                             </Tooltip>
                           ) : (
-                            <span className="text-gray-600">-</span>
+                            <span className="text-ink-600">-</span>
                           )}
                         </td>
                         {/* RT Critics */}
@@ -1323,7 +1323,7 @@ function ShowsContent() {
                           {show.rtCriticsScore ? (
                             <span className={show.rtCriticsScore >= 60 ? 'text-red-400' : 'text-green-400'}>{show.rtCriticsScore}%</span>
                           ) : (
-                            <span className="text-gray-600">-</span>
+                            <span className="text-ink-600">-</span>
                           )}
                         </td>
                         {/* RT Audience */}
@@ -1331,7 +1331,7 @@ function ShowsContent() {
                           {show.rtAudienceScore ? (
                             <span className="text-yellow-400">{show.rtAudienceScore}%</span>
                           ) : (
-                            <span className="text-gray-600">-</span>
+                            <span className="text-ink-600">-</span>
                           )}
                         </td>
                         {/* Streaming */}
@@ -1353,7 +1353,7 @@ function ShowsContent() {
                               return null;
                             })}
                             {(show.streamingServices?.length || 0) > 3 && (
-                              <span className="text-xs text-gray-500">+{show.streamingServices!.length - 3}</span>
+                              <span className="text-xs text-ink-500">+{show.streamingServices!.length - 3}</span>
                             )}
                           </div>
                         </td>
@@ -1361,7 +1361,7 @@ function ShowsContent() {
                         <td className="px-3 py-2 hidden md:table-cell">
                           {watchPref && (
                             <span className={`px-2 py-0.5 rounded text-xs ${
-                              watchPref === 'solo' ? 'bg-blue-600' : 'bg-pink-600'
+                              watchPref === 'solo' ? 'bg-blue-600 text-white' : 'bg-pink-600 text-white'
                             }`}>
                               {watchPref === 'solo' ? 'Solo' : 'Together'}
                             </span>
@@ -1375,7 +1375,7 @@ function ShowsContent() {
             </div>
           ) : (
             /* Grid View */
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5">
               {filtered.map(show => (
                 <div
                   key={show.id}
@@ -1387,8 +1387,8 @@ function ShowsContent() {
                     onClick={(e) => toggleBookmark(e, show)}
                     className={`absolute top-1.5 right-1.5 z-10 p-1 rounded-md transition-opacity ${
                       show.bookmarked
-                        ? 'bg-amber-500 text-gray-900 opacity-100'
-                        : 'bg-gray-900/70 text-gray-300 opacity-0 group-hover:opacity-100 hover:text-white'
+                        ? 'bg-amber-500 text-black opacity-100'
+                        : 'bg-gray-900/70 text-ink-300 opacity-0 group-hover:opacity-100 hover:text-ink'
                     }`}
                     title={show.bookmarked ? 'Remove bookmark' : 'Bookmark'}
                     aria-label={show.bookmarked ? 'Remove bookmark' : 'Bookmark'}
@@ -1404,7 +1404,7 @@ function ShowsContent() {
                     />
                   ) : (
                     <div className="w-full aspect-[2/3] bg-gray-700 flex items-center justify-center">
-                      <span className="text-gray-500 text-xs text-center px-2">{show.title}</span>
+                      <span className="text-ink-500 text-xs text-center px-2">{show.title}</span>
                     </div>
                   )}
 
@@ -1466,11 +1466,11 @@ function ShowsContent() {
                     </div>
 
                     {/* Meta row: Year, Seasons, Show Status */}
-                    <div className="text-[10px] sm:text-xs text-gray-400 flex items-center gap-1 sm:gap-1.5 mb-1 sm:mb-1.5">
+                    <div className="text-[10px] sm:text-xs text-ink-400 flex items-center gap-1 sm:gap-1.5 mb-1 sm:mb-1.5">
                       {show.year && <span>{show.year}</span>}
                       {show.numberOfSeasons && (
                         <>
-                          <span className="text-gray-600">•</span>
+                          <span className="text-ink-600">•</span>
                           <span>{show.numberOfSeasons}S</span>
                         </>
                       )}
@@ -1478,7 +1478,7 @@ function ShowsContent() {
                         <span className={`px-1 rounded text-[8px] sm:text-[10px] ${
                           show.showStatus === 'Ended' ? 'bg-green-900/50 text-green-400' :
                           show.showStatus === 'Canceled' ? 'bg-red-900/50 text-red-400' :
-                          'bg-gray-700 text-gray-400'
+                          'bg-gray-700 text-ink-400'
                         }`}>
                           {show.showStatus}
                         </span>
@@ -1518,7 +1518,7 @@ function ShowsContent() {
                           return null;
                         })}
                         {show.streamingServices.length > 3 && (
-                          <span className="text-[8px] sm:text-[10px] text-gray-500">+{show.streamingServices.length - 3}</span>
+                          <span className="text-[8px] sm:text-[10px] text-ink-500">+{show.streamingServices.length - 3}</span>
                         )}
                       </div>
                     )}
@@ -1529,10 +1529,10 @@ function ShowsContent() {
           )
         ) : (
           <div className="text-center py-8 sm:py-16 bg-gray-800 rounded-lg">
-            <p className="text-gray-400 mb-4 text-sm sm:text-base">No shows found</p>
+            <p className="text-ink-400 mb-4 text-sm sm:text-base">No shows found</p>
             <Link
               href="/add"
-              className="inline-block bg-blue-600 hover:bg-blue-500 px-3 sm:px-4 py-1.5 sm:py-2 rounded font-medium text-sm sm:text-base"
+              className="inline-block bg-accent text-on-accent hover:bg-accent-hover px-3 sm:px-4 py-1.5 sm:py-2 rounded font-medium text-sm sm:text-base"
             >
               Add a Show
             </Link>
@@ -1558,7 +1558,7 @@ function ShowsContent() {
 export default function ShowsPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gray-900 text-white p-8 flex items-center justify-center">
+      <div className="min-h-screen bg-page text-ink p-8 flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
       </div>
     }>

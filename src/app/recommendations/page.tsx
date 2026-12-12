@@ -38,24 +38,24 @@ interface RecommendationsData {
 const CONFIDENCE_STYLES: Record<string, string> = {
   high: 'bg-green-900 text-green-300',
   medium: 'bg-yellow-900 text-yellow-300',
-  low: 'bg-gray-700 text-gray-300'
+  low: 'bg-gray-700 text-ink-300'
 };
 
 const SERVICE_COLORS: Record<string, string> = {
-  netflix: 'bg-red-600',
-  stan: 'bg-blue-700',
-  binge: 'bg-orange-600',
-  'disney-plus': 'bg-blue-600',
-  'prime-video': 'bg-cyan-600',
-  'paramount-plus': 'bg-blue-500',
+  netflix: 'bg-red-600 text-white',
+  stan: 'bg-blue-700 text-white',
+  binge: 'bg-orange-600 text-white',
+  'disney-plus': 'bg-blue-600 text-white',
+  'prime-video': 'bg-cyan-600 text-white',
+  'paramount-plus': 'bg-blue-500 text-white',
   'apple-tv-plus': 'bg-gray-600',
-  'hbo-max': 'bg-purple-600',
-  'abc-iview': 'bg-green-600',
-  'sbs-on-demand': 'bg-red-700',
-  'ten-play': 'bg-blue-500',
-  '7plus': 'bg-red-600',
-  '9now': 'bg-sky-600',
-  max: 'bg-purple-600'
+  'hbo-max': 'bg-purple-600 text-white',
+  'abc-iview': 'bg-green-600 text-white',
+  'sbs-on-demand': 'bg-red-700 text-white',
+  'ten-play': 'bg-blue-500 text-white',
+  '7plus': 'bg-red-600 text-white',
+  '9now': 'bg-sky-600 text-white',
+  max: 'bg-purple-600 text-white'
 };
 
 const SERVICE_NAMES: Record<string, string> = {
@@ -129,13 +129,13 @@ export default async function RecommendationsPage({
   const generatedAt = data?.generatedAt ? new Date(data.generatedAt).toLocaleDateString() : null;
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <div className="min-h-screen bg-page text-ink p-8">
       <div className="max-w-4xl mx-auto">
         <header className="mb-8">
           <h1 className="text-3xl font-bold mb-2">Recommendations</h1>
-          <p className="text-gray-400">Personalized suggestions based on your taste</p>
+          <p className="text-ink-400">Personalized suggestions based on your taste</p>
           {generatedAt && (
-            <p className="text-gray-500 text-sm mt-1">Last updated: {generatedAt}</p>
+            <p className="text-ink-500 text-sm mt-1">Last updated: {generatedAt}</p>
           )}
         </header>
 
@@ -147,7 +147,7 @@ export default async function RecommendationsPage({
               className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                 context === 'solo'
                   ? 'bg-blue-600 text-white'
-                  : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                  : 'bg-gray-800 text-ink-300 hover:bg-gray-700'
               }`}
             >
               Solo Watching
@@ -157,13 +157,13 @@ export default async function RecommendationsPage({
               className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                 context === 'together'
                   ? 'bg-pink-600 text-white'
-                  : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                  : 'bg-gray-800 text-ink-300 hover:bg-gray-700'
               }`}
             >
               Together
             </Link>
           </div>
-          <p className="text-sm text-gray-500 mt-2">
+          <p className="text-sm text-ink-500 mt-2">
             {context === 'solo'
               ? 'Recommendations for watching alone - can include intense or niche shows'
               : 'Recommendations for watching together - curated for shared enjoyment'}
@@ -181,16 +181,16 @@ export default async function RecommendationsPage({
           />
         ) : (
           <div className="bg-gray-800 rounded-lg p-6 text-center">
-            <p className="text-gray-400 mb-4">No recommendations available{hidden.length ? ' on your services right now' : ' yet'}.</p>
-            <p className="text-gray-500 text-sm">
+            <p className="text-ink-400 mb-4">No recommendations available{hidden.length ? ' on your services right now' : ' yet'}.</p>
+            <p className="text-ink-500 text-sm">
               Ask Claude to generate recommendations based on your shows!
             </p>
           </div>
         )}
 
         {hidden.length > 0 && (
-          <p className="mt-4 text-sm text-gray-500">
-            <span className="text-gray-400">Hidden — the next season isn&rsquo;t on your services:</span>{' '}
+          <p className="mt-4 text-sm text-ink-500">
+            <span className="text-ink-400">Hidden — the next season isn&rsquo;t on your services:</span>{' '}
             {hidden.map((h) => `${h.rec.title} (${hiddenWhy(h)})`).join(' · ')}
           </p>
         )}
@@ -198,25 +198,25 @@ export default async function RecommendationsPage({
         {/* Taste Profile */}
         {tasteProfile && (
           <div className="mt-8 bg-gray-800 rounded-lg p-5">
-            <h2 className="text-lg font-semibold mb-3 text-gray-200">
+            <h2 className="text-lg font-semibold mb-3 text-ink-200">
               {context === 'solo' ? 'Your Solo' : 'Your Together'} Taste Profile
             </h2>
-            <p className="text-gray-300 mb-4">{tasteProfile.summary}</p>
+            <p className="text-ink-300 mb-4">{tasteProfile.summary}</p>
 
             <div className="grid md:grid-cols-2 gap-4 mb-4">
               <div>
                 <h3 className="text-sm font-medium text-green-400 mb-2">What you love</h3>
-                <ul className="text-sm text-gray-400 space-y-1">
+                <ul className="text-sm text-ink-400 space-y-1">
                   {tasteProfile.loves.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="text-green-500">+</span> {item}
+                      <span className="text-green-400">+</span> {item}
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
                 <h3 className="text-sm font-medium text-red-400 mb-2">What to avoid</h3>
-                <ul className="text-sm text-gray-400 space-y-1">
+                <ul className="text-sm text-ink-400 space-y-1">
                   {tasteProfile.avoids.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="text-red-500">-</span> {item}
@@ -228,12 +228,12 @@ export default async function RecommendationsPage({
 
             <div>
               <h3 className="text-sm font-medium text-yellow-400 mb-2">Top rated shows informing these recommendations</h3>
-              <p className="text-sm text-gray-400">{tasteProfile.topShows.join(' • ')}</p>
+              <p className="text-sm text-ink-400">{tasteProfile.topShows.join(' • ')}</p>
             </div>
           </div>
         )}
 
-        <div className="mt-8 p-4 bg-gray-800 rounded-lg text-sm text-gray-400">
+        <div className="mt-8 p-4 bg-gray-800 rounded-lg text-sm text-ink-400">
           <p>
             <strong>Want fresh recommendations?</strong> Ask Claude in your terminal to analyze your shows and update the recommendations file.
           </p>

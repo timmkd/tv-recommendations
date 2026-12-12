@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/NavBar";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -18,15 +13,39 @@ export const metadata: Metadata = {
   description: "Track your TV shows and get personalized recommendations",
 };
 
+// Runs before first paint so the page never flashes the wrong theme. Self-contained: it cannot
+// import src/lib/appearance.ts, so the key names ('tv-appearance', 'tv-glass') must match it.
+const APPEARANCE_SCRIPT = `(function(){
+  function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  var mq=null;
+  try{mq=window.matchMedia('(prefers-color-scheme: dark)');}catch(e){}
+  function apply(){
+    var a=read('tv-appearance');
+    if(a!=='light'&&a!=='dark')a='system';
+    var dark=a==='dark'||(a==='system'&&!!(mq&&mq.matches));
+    var r=document.documentElement;
+    r.setAttribute('data-mode',dark?'dark':'light');
+    if(read('tv-glass')==='1')r.setAttribute('data-glass','');else r.removeAttribute('data-glass');
+  }
+  apply();
+  if(mq){
+    var onChange=function(){var a=read('tv-appearance');if(a!=='light'&&a!=='dark')apply();};
+    if(mq.addEventListener)mq.addEventListener('change',onChange);else if(mq.addListener)mq.addListener(onChange);
+  }
+})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: APPEARANCE_SCRIPT }} />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-900`}
+        className={`${geistMono.variable} antialiased`}
       >
         <NavBar />
         {children}

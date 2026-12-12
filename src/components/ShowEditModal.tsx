@@ -44,7 +44,7 @@ function BingeabilityRating({
             className={`w-8 h-8 sm:w-9 sm:h-9 rounded text-xs sm:text-sm font-medium transition-colors ${
               value === n
                 ? 'bg-teal-600 text-white'
-                : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                : 'bg-gray-700 text-ink-300 hover:bg-gray-600'
             }`}
           >
             {n}
@@ -53,14 +53,14 @@ function BingeabilityRating({
         {value && (
           <button
             onClick={() => onChange(undefined)}
-            className="ml-1 text-xs text-gray-500 hover:text-red-400"
+            className="ml-1 text-xs text-ink-500 hover:text-red-400"
             aria-label="Clear bingeability"
           >
             ×
           </button>
         )}
       </div>
-      <p className="mt-1.5 text-[10px] sm:text-xs text-gray-400 min-h-[1rem]">
+      <p className="mt-1.5 text-[10px] sm:text-xs text-ink-400 min-h-[1rem]">
         {shown ? BINGEABILITY_LABELS[shown] : ''}
       </p>
     </div>
@@ -111,7 +111,7 @@ function StarRating({
             }}
           >
             <svg
-              className="absolute inset-0 w-5 h-5 sm:w-7 sm:h-7 text-gray-600"
+              className="absolute inset-0 w-5 h-5 sm:w-7 sm:h-7 text-ink-600"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -132,7 +132,7 @@ function StarRating({
           </div>
         );
       })}
-      <span className="ml-1.5 sm:ml-2 text-xs sm:text-sm text-gray-400">
+      <span className="ml-1.5 sm:ml-2 text-xs sm:text-sm text-ink-400">
         {value ? `${value}/5` : 'Not rated'}
       </span>
     </div>
@@ -491,11 +491,11 @@ export default function ShowEditModal({
       />
 
       {/* Modal */}
-      <div className="relative bg-gray-900 rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto mx-2 sm:mx-4">
+      <div className="relative bg-gray-900 glass-blur rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto mx-2 sm:mx-4">
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-white z-10"
+          className="absolute top-4 right-4 text-ink-400 hover:text-ink z-10"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -524,12 +524,12 @@ export default function ShowEditModal({
                 />
               ) : (
                 <div className="w-16 sm:w-24 aspect-[2/3] bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <span className="text-gray-500 text-xs text-center px-2">{show.title}</span>
+                  <span className="text-ink-500 text-xs text-center px-2">{show.title}</span>
                 </div>
               )}
               <div className="flex-1 min-w-0">
                 <h2 className="text-base sm:text-xl font-bold mb-1 pr-8">{show.title}</h2>
-                <div className="text-gray-400 text-xs sm:text-sm">
+                <div className="text-ink-400 text-xs sm:text-sm">
                   {show.year && <span>{show.year}</span>}
                   {show.numberOfSeasons && (
                     <span className="ml-2">• {show.numberOfSeasons}S</span>
@@ -539,14 +539,14 @@ export default function ShowEditModal({
                       show.showStatus === 'Ended' ? 'bg-green-900/50 text-green-300' :
                       show.showStatus === 'Returning Series' ? 'bg-blue-900/50 text-blue-300' :
                       show.showStatus === 'Canceled' ? 'bg-red-900/50 text-red-300' :
-                      'bg-gray-700 text-gray-300'
+                      'bg-gray-700 text-ink-300'
                     }`}>
                       {show.showStatus}
                     </span>
                   )}
                 </div>
                 {show.genres.length > 0 && (
-                  <div className="text-gray-500 text-[10px] sm:text-xs mt-1">
+                  <div className="text-ink-500 text-[10px] sm:text-xs mt-1">
                     {show.genres.slice(0, 3).join(' • ')}
                   </div>
                 )}
@@ -558,7 +558,7 @@ export default function ShowEditModal({
                       </span>
                     ))}
                     {show.streamingServices.length > 4 && (
-                      <span className="text-[10px] sm:text-xs text-gray-500">+{show.streamingServices.length - 4}</span>
+                      <span className="text-[10px] sm:text-xs text-ink-500">+{show.streamingServices.length - 4}</span>
                     )}
                   </div>
                 )}
@@ -568,7 +568,7 @@ export default function ShowEditModal({
             {/* Overview - clamped to 3 lines on mobile with a tap to expand, always full on sm+ */}
             {show.overview && (
               <div className="mb-3 sm:mb-5 p-2.5 sm:p-3 bg-gray-800/50 rounded-lg">
-                <p className={`text-xs sm:text-sm text-gray-300 leading-relaxed sm:line-clamp-none ${overviewExpanded ? '' : 'line-clamp-3'}`}>
+                <p className={`text-xs sm:text-sm text-ink-300 leading-relaxed sm:line-clamp-none ${overviewExpanded ? '' : 'line-clamp-3'}`}>
                   {show.overview}
                 </p>
                 {/* Only worth a toggle when there's actually more than ~3 lines to reveal */}
@@ -593,14 +593,14 @@ export default function ShowEditModal({
                 <div className="flex flex-wrap gap-3 sm:gap-4 text-xs sm:text-sm">
                   {!rating && show.predictedRating && (
                     <div>
-                      <span className="text-yellow-500">~{show.predictedRating}★</span>
-                      <span className="text-gray-400 ml-1 sm:ml-2">predicted</span>
+                      <span className="text-yellow-400">~{show.predictedRating}★</span>
+                      <span className="text-ink-400 ml-1 sm:ml-2">predicted</span>
                     </div>
                   )}
                   {!bingeability && show.predictedBingeability && (
                     <div>
                       <span className="text-teal-400">~{show.predictedBingeability}/5</span>
-                      <span className="text-gray-400 ml-1 sm:ml-2">bingeability</span>
+                      <span className="text-ink-400 ml-1 sm:ml-2">bingeability</span>
                     </div>
                   )}
                   {!watchPreference && show.recommendedWatchPreference && (
@@ -608,12 +608,12 @@ export default function ShowEditModal({
                       <span className={show.recommendedWatchPreference === 'solo' ? 'text-blue-400' : 'text-pink-400'}>
                         {show.recommendedWatchPreference === 'solo' ? 'Solo' : 'Together'}
                       </span>
-                      <span className="text-gray-400 ml-1 sm:ml-2">rec.</span>
+                      <span className="text-ink-400 ml-1 sm:ml-2">rec.</span>
                     </div>
                   )}
                 </div>
                 {show.predictedRatingReason && (
-                  <p className="text-gray-400 text-[10px] sm:text-xs mt-1 sm:mt-2 italic">
+                  <p className="text-ink-400 text-[10px] sm:text-xs mt-1 sm:mt-2 italic">
                     &quot;{show.predictedRatingReason}&quot;
                   </p>
                 )}
@@ -629,11 +629,11 @@ export default function ShowEditModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {/* Left Column - Your Rating */}
               <div className="bg-gray-800/50 rounded-lg p-3 sm:p-4 space-y-3 sm:space-y-4 flex flex-col">
-                <h3 className="text-xs sm:text-sm font-medium text-gray-300 border-b border-gray-700 pb-2">Your Rating</h3>
+                <h3 className="text-xs sm:text-sm font-medium text-ink-300 border-b border-gray-700 pb-2">Your Rating</h3>
 
                 <div className="flex items-center gap-3 sm:gap-4">
                   <div>
-                    <label className="block text-[10px] sm:text-xs text-gray-500 mb-1">Status</label>
+                    <label className="block text-[10px] sm:text-xs text-ink-500 mb-1">Status</label>
                     <span className={`inline-block px-2 sm:px-3 py-1 sm:py-1.5 rounded text-xs sm:text-sm font-medium ${
                       status === 'completed' ? 'bg-green-900/50 text-green-300' :
                       status === 'watching' ? 'bg-blue-900/50 text-blue-300' :
@@ -645,13 +645,13 @@ export default function ShowEditModal({
                     </span>
                   </div>
                   <div className="flex-1">
-                    <label className="block text-[10px] sm:text-xs text-gray-500 mb-1">Rating</label>
+                    <label className="block text-[10px] sm:text-xs text-ink-500 mb-1">Rating</label>
                     <div className="flex items-center gap-2">
                       <StarRating value={rating} onChange={setRating} />
                       {rating && (
                         <button
                           onClick={() => setRating(undefined)}
-                          className="text-xs text-gray-500 hover:text-red-400"
+                          className="text-xs text-ink-500 hover:text-red-400"
                         >
                           ×
                         </button>
@@ -661,7 +661,7 @@ export default function ShowEditModal({
                 </div>
 
                 <div className="flex-1 flex flex-col">
-                  <label className="block text-[10px] sm:text-xs text-gray-500 mb-1">What did you think?</label>
+                  <label className="block text-[10px] sm:text-xs text-ink-500 mb-1">What did you think?</label>
                   <textarea
                     value={reviewNote}
                     onChange={(e) => setReviewNote(e.target.value)}
@@ -674,10 +674,10 @@ export default function ShowEditModal({
 
               {/* Right Column - Watch Context */}
               <div className="bg-gray-800/50 rounded-lg p-3 sm:p-4 space-y-3 sm:space-y-4">
-                <h3 className="text-xs sm:text-sm font-medium text-gray-300 border-b border-gray-700 pb-2">Watch Context</h3>
+                <h3 className="text-xs sm:text-sm font-medium text-ink-300 border-b border-gray-700 pb-2">Watch Context</h3>
 
                 <div>
-                  <label className="block text-[10px] sm:text-xs text-gray-500 mb-1">Who watches?</label>
+                  <label className="block text-[10px] sm:text-xs text-ink-500 mb-1">Who watches?</label>
                   <div className="flex gap-2">
                     {PREFERENCE_OPTIONS.map((opt) => (
                       <button
@@ -690,7 +690,7 @@ export default function ShowEditModal({
                             ? opt.value === 'solo'
                               ? 'bg-blue-600 text-white'
                               : 'bg-pink-600 text-white'
-                            : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                            : 'bg-gray-700 text-ink-300 hover:bg-gray-600'
                         }`}
                       >
                         {opt.label}
@@ -700,7 +700,7 @@ export default function ShowEditModal({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] sm:text-xs text-gray-500 mb-1">Why? (helps AI)</label>
+                  <label className="block text-[10px] sm:text-xs text-ink-500 mb-1">Why? (helps AI)</label>
                   <textarea
                     value={watchPreferenceNote}
                     onChange={(e) => setWatchPreferenceNote(e.target.value)}
@@ -711,7 +711,7 @@ export default function ShowEditModal({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] sm:text-xs text-gray-500 mb-1">Notes</label>
+                  <label className="block text-[10px] sm:text-xs text-ink-500 mb-1">Notes</label>
                   <textarea
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
@@ -725,10 +725,10 @@ export default function ShowEditModal({
 
             {/* Bingeability - own card so it reads as a separate axis from the star rating */}
             <div className="mt-3 sm:mt-4 bg-gray-800/50 rounded-lg p-3 sm:p-4">
-              <h3 className="text-xs sm:text-sm font-medium text-gray-300 border-b border-gray-700 pb-2 mb-3">
+              <h3 className="text-xs sm:text-sm font-medium text-ink-300 border-b border-gray-700 pb-2 mb-3">
                 Bingeability
               </h3>
-              <p className="text-[10px] sm:text-xs text-gray-500 mb-2">
+              <p className="text-[10px] sm:text-xs text-ink-500 mb-2">
                 How easily did it binge? Not how good it was.
               </p>
               <BingeabilityRating value={bingeability} onChange={setBingeability} />
@@ -737,7 +737,7 @@ export default function ShowEditModal({
             {/* External Scores Reference */}
             {(show.tmdbRating || show.rtCriticsScore || show.rtAudienceScore) && (
               <div className="mt-3 sm:mt-4 pt-2 sm:pt-3 border-t border-gray-700/50">
-                <div className="flex items-center gap-2 sm:gap-4 text-[10px] sm:text-xs text-gray-500">
+                <div className="flex items-center gap-2 sm:gap-4 text-[10px] sm:text-xs text-ink-500">
                   <span className="uppercase tracking-wide hidden sm:inline">Public scores:</span>
                   {show.tmdbRating && (
                     <span className="flex items-center gap-0.5 sm:gap-1" title={`TMDB: ${show.tmdbVoteCount?.toLocaleString() || 0} votes`}>
@@ -765,7 +765,7 @@ export default function ShowEditModal({
             <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-700 space-y-2 sm:space-y-3">
               {/* Toggles Row */}
               <div className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm">
-                <label className="flex items-center gap-1.5 sm:gap-2 cursor-pointer text-gray-400 hover:text-gray-300">
+                <label className="flex items-center gap-1.5 sm:gap-2 cursor-pointer text-ink-400 hover:text-ink-300">
                   <button
                     type="button"
                     onClick={() => setHidden(!hidden)}
@@ -782,7 +782,7 @@ export default function ShowEditModal({
                   Hidden
                 </label>
 
-                <label className="flex items-center gap-1.5 sm:gap-2 cursor-pointer text-gray-400 hover:text-gray-300">
+                <label className="flex items-center gap-1.5 sm:gap-2 cursor-pointer text-ink-400 hover:text-ink-300">
                   <button
                     type="button"
                     onClick={() => setDropped(!dropped)}
@@ -799,7 +799,7 @@ export default function ShowEditModal({
                   Dropped
                 </label>
 
-                <label className="flex items-center gap-1.5 sm:gap-2 cursor-pointer text-gray-400 hover:text-gray-300">
+                <label className="flex items-center gap-1.5 sm:gap-2 cursor-pointer text-ink-400 hover:text-ink-300">
                   <button
                     type="button"
                     onClick={() => setBookmarked(!bookmarked)}
@@ -829,7 +829,7 @@ export default function ShowEditModal({
                 <div className="flex items-center gap-3 sm:gap-4">
                   <button
                     onClick={deleteShowHandler}
-                    className="text-gray-500 hover:text-red-400 text-xs sm:text-sm transition-colors"
+                    className="text-ink-500 hover:text-red-400 text-xs sm:text-sm transition-colors"
                   >
                     Delete
                   </button>
@@ -837,7 +837,7 @@ export default function ShowEditModal({
                     <button
                       onClick={removeFromWatchlistHandler}
                       disabled={saving}
-                      className="text-gray-500 hover:text-amber-400 text-xs sm:text-sm transition-colors disabled:text-gray-600"
+                      className="text-ink-500 hover:text-amber-400 text-xs sm:text-sm transition-colors disabled:text-ink-600"
                     >
                       Remove from Watchlist
                     </button>
@@ -848,7 +848,7 @@ export default function ShowEditModal({
                   <button
                     onClick={syncShow}
                     disabled={syncing || saving}
-                    className="text-gray-400 hover:text-white disabled:text-gray-600 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-gray-600 hover:border-gray-500 disabled:border-gray-700 rounded transition-colors"
+                    className="text-ink-400 hover:text-ink disabled:text-ink-600 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-gray-600 hover:border-gray-500 disabled:border-gray-700 rounded transition-colors"
                     title="Sync with Trakt, refresh TMDB, RT scores, and streaming"
                   >
                     {syncing ? 'Syncing...' : 'Sync'}
@@ -856,7 +856,7 @@ export default function ShowEditModal({
                   <button
                     onClick={saveChanges}
                     disabled={saving || syncing}
-                    className="bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 px-3 sm:px-5 py-1.5 sm:py-2 rounded font-medium text-xs sm:text-sm"
+                    className="bg-accent text-on-accent hover:bg-accent-hover disabled:bg-gray-700 disabled:text-ink-500 px-3 sm:px-5 py-1.5 sm:py-2 rounded font-medium text-xs sm:text-sm"
                   >
                     {saving ? 'Saving...' : 'Save'}
                   </button>

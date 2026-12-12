@@ -54,11 +54,11 @@ export default async function PreferencesPage() {
   // If no Trakt username, show empty state
   if (!settings.traktUsername) {
     return (
-      <div className="min-h-screen bg-gray-900 text-white p-8">
+      <div className="min-h-screen bg-page text-ink p-8">
         <div className="max-w-6xl mx-auto">
           <div className="text-center py-16 bg-gray-800 rounded-lg">
-            <p className="text-gray-400 mb-4">Trakt username not configured</p>
-            <p className="text-gray-500 text-sm">
+            <p className="text-ink-400 mb-4">Trakt username not configured</p>
+            <p className="text-ink-500 text-sm">
               Set your Trakt username in Settings to see your viewing preferences.
             </p>
           </div>
@@ -116,11 +116,11 @@ export default async function PreferencesPage() {
   const allTogetherCount = shows.filter(s => s.watchPreference === 'together').length;
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <div className="min-h-screen bg-page text-ink p-8">
       <div className="max-w-6xl mx-auto">
         <header className="mb-8">
           <h1 className="text-3xl font-bold mb-2">Viewing Preferences</h1>
-          <p className="text-gray-400">
+          <p className="text-ink-400">
             Analysis of your ratings and notes to understand what you enjoy watching
           </p>
         </header>
@@ -134,25 +134,25 @@ export default async function PreferencesPage() {
               <div className="flex gap-6 mb-6">
                 <div className="text-center">
                   <div className="text-3xl font-bold">{allSoloCount}</div>
-                  <div className="text-sm text-gray-400">Shows marked solo</div>
+                  <div className="text-sm text-ink-400">Shows marked solo</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold">{soloShows.length}</div>
-                  <div className="text-sm text-gray-400">Rated</div>
+                  <div className="text-sm text-ink-400">Rated</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold">{soloAvg || '-'}★</div>
-                  <div className="text-sm text-gray-400">Avg rating</div>
+                  <div className="text-sm text-ink-400">Avg rating</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold">{soloFavorites.length}</div>
-                  <div className="text-sm text-gray-400">Favorites (4+★)</div>
+                  <div className="text-sm text-ink-400">Favorites (4+★)</div>
                 </div>
               </div>
 
               {soloFavorites.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-medium text-gray-400 mb-2">Top Rated Solo Shows</h3>
+                  <h3 className="text-sm font-medium text-ink-400 mb-2">Top Rated Solo Shows</h3>
                   <div className="space-y-2">
                     {soloFavorites.slice(0, 5).map(({ show, rating }) => (
                       <div key={show.id} className="flex justify-between items-center bg-gray-700/50 rounded px-3 py-2">
@@ -169,14 +169,14 @@ export default async function PreferencesPage() {
             {soloPreferenceNotes.length > 0 && (
               <div className="bg-gray-800 rounded-lg p-6">
                 <h3 className="text-lg font-semibold mb-4">Why Solo?</h3>
-                <p className="text-sm text-gray-400 mb-4">
+                <p className="text-sm text-ink-400 mb-4">
                   Notes explaining why these shows are best watched alone
                 </p>
                 <div className="space-y-4 max-h-64 overflow-y-auto">
                   {soloPreferenceNotes.map((item, i) => (
                     <div key={i} className="border-l-2 border-blue-500 pl-3">
                       <span className="font-medium text-sm">{item.title}</span>
-                      <p className="text-gray-300 text-sm">{item.notes}</p>
+                      <p className="text-ink-300 text-sm">{item.notes}</p>
                     </div>
                   ))}
                 </div>
@@ -187,7 +187,7 @@ export default async function PreferencesPage() {
             {soloReviewNotes.length > 0 && (
               <div className="bg-gray-800 rounded-lg p-6">
                 <h3 className="text-lg font-semibold mb-4">What You Liked (Solo)</h3>
-                <p className="text-sm text-gray-400 mb-4">
+                <p className="text-sm text-ink-400 mb-4">
                   Reviews of solo shows to understand your taste
                 </p>
                 <div className="space-y-4 max-h-64 overflow-y-auto">
@@ -197,7 +197,7 @@ export default async function PreferencesPage() {
                         <span className="font-medium text-sm">{item.title}</span>
                         <span className="text-yellow-400 text-sm">{item.rating}★</span>
                       </div>
-                      <p className="text-gray-300 text-sm">{item.notes}</p>
+                      <p className="text-ink-300 text-sm">{item.notes}</p>
                     </div>
                   ))}
                 </div>
@@ -213,25 +213,25 @@ export default async function PreferencesPage() {
               <div className="flex gap-6 mb-6">
                 <div className="text-center">
                   <div className="text-3xl font-bold">{allTogetherCount}</div>
-                  <div className="text-sm text-gray-400">Shows marked together</div>
+                  <div className="text-sm text-ink-400">Shows marked together</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold">{togetherShows.length}</div>
-                  <div className="text-sm text-gray-400">Rated</div>
+                  <div className="text-sm text-ink-400">Rated</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold">{togetherAvg || '-'}★</div>
-                  <div className="text-sm text-gray-400">Avg rating</div>
+                  <div className="text-sm text-ink-400">Avg rating</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold">{togetherFavorites.length}</div>
-                  <div className="text-sm text-gray-400">Favorites (4+★)</div>
+                  <div className="text-sm text-ink-400">Favorites (4+★)</div>
                 </div>
               </div>
 
               {togetherFavorites.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-medium text-gray-400 mb-2">Top Rated Together Shows</h3>
+                  <h3 className="text-sm font-medium text-ink-400 mb-2">Top Rated Together Shows</h3>
                   <div className="space-y-2">
                     {togetherFavorites.slice(0, 5).map(({ show, rating }) => (
                       <div key={show.id} className="flex justify-between items-center bg-gray-700/50 rounded px-3 py-2">
@@ -248,14 +248,14 @@ export default async function PreferencesPage() {
             {togetherPreferenceNotes.length > 0 && (
               <div className="bg-gray-800 rounded-lg p-6">
                 <h3 className="text-lg font-semibold mb-4">Why Together?</h3>
-                <p className="text-sm text-gray-400 mb-4">
+                <p className="text-sm text-ink-400 mb-4">
                   Notes explaining why these shows are great for watching together
                 </p>
                 <div className="space-y-4 max-h-64 overflow-y-auto">
                   {togetherPreferenceNotes.map((item, i) => (
                     <div key={i} className="border-l-2 border-pink-500 pl-3">
                       <span className="font-medium text-sm">{item.title}</span>
-                      <p className="text-gray-300 text-sm">{item.notes}</p>
+                      <p className="text-ink-300 text-sm">{item.notes}</p>
                     </div>
                   ))}
                 </div>
@@ -266,7 +266,7 @@ export default async function PreferencesPage() {
             {togetherReviewNotes.length > 0 && (
               <div className="bg-gray-800 rounded-lg p-6">
                 <h3 className="text-lg font-semibold mb-4">What You Liked (Together)</h3>
-                <p className="text-sm text-gray-400 mb-4">
+                <p className="text-sm text-ink-400 mb-4">
                   Reviews of together shows to understand shared preferences
                 </p>
                 <div className="space-y-4 max-h-64 overflow-y-auto">
@@ -276,7 +276,7 @@ export default async function PreferencesPage() {
                         <span className="font-medium text-sm">{item.title}</span>
                         <span className="text-yellow-400 text-sm">{item.rating}★</span>
                       </div>
-                      <p className="text-gray-300 text-sm">{item.notes}</p>
+                      <p className="text-ink-300 text-sm">{item.notes}</p>
                     </div>
                   ))}
                 </div>
@@ -288,12 +288,12 @@ export default async function PreferencesPage() {
         {/* Prompt for Claude */}
         <div className="mt-8 bg-gray-800 rounded-lg p-6">
           <h2 className="text-lg font-semibold mb-4">Generate New Recommendations</h2>
-          <p className="text-gray-400 text-sm mb-4">
+          <p className="text-ink-400 text-sm mb-4">
             Ask Claude to analyze your preferences and generate personalized recommendations.
             Claude will read your ratings, review notes, and preference notes to understand your taste.
           </p>
-          <div className="bg-gray-900 rounded p-4 font-mono text-sm text-gray-300">
-            <p className="text-gray-500 mb-2"># Example prompt for Claude:</p>
+          <div className="bg-gray-900 rounded p-4 font-mono text-sm text-ink-300">
+            <p className="text-ink-500 mb-2"># Example prompt for Claude:</p>
             <p>"Please analyze my viewing preferences and update my recommendations.
             Look at my watchPreference, watchPreferenceNote, rating, and reviewNote fields
             to understand what I enjoy solo vs together."</p>
@@ -303,8 +303,8 @@ export default async function PreferencesPage() {
         {/* No preferences message */}
         {allSoloCount === 0 && allTogetherCount === 0 && (
           <div className="text-center py-16 bg-gray-800 rounded-lg mt-8">
-            <p className="text-gray-400 mb-4">No watch preferences set yet</p>
-            <p className="text-gray-500 text-sm">
+            <p className="text-ink-400 mb-4">No watch preferences set yet</p>
+            <p className="text-ink-500 text-sm">
               Go to show details and set "Solo" or "Together" preferences to see your analysis here.
             </p>
           </div>

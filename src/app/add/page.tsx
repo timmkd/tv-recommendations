@@ -81,7 +81,7 @@ export default function AddShowPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <div className="min-h-screen bg-page text-ink p-8">
       <div className="max-w-4xl mx-auto">
         <Link href="/" className="text-blue-400 hover:text-blue-300 mb-8 inline-block">
           &larr; Back to Home
@@ -103,7 +103,7 @@ export default function AddShowPage() {
             <button
               onClick={search}
               disabled={loading || query.trim().length < 2}
-              className="bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:text-gray-500 px-6 py-3 rounded-lg font-medium transition-colors"
+              className="bg-accent text-on-accent hover:bg-accent-hover disabled:bg-gray-700 disabled:text-ink-500 px-6 py-3 rounded-lg font-medium transition-colors"
             >
               {loading ? 'Searching...' : 'Search'}
             </button>
@@ -133,7 +133,7 @@ export default function AddShowPage() {
                   />
                 ) : (
                   <div className="w-20 h-30 bg-gray-700 rounded flex items-center justify-center">
-                    <span className="text-gray-500 text-xs">No image</span>
+                    <span className="text-ink-500 text-xs">No image</span>
                   </div>
                 )}
 
@@ -141,7 +141,7 @@ export default function AddShowPage() {
                   <h3 className="text-lg font-semibold">
                     {result.title}
                     {result.year && (
-                      <span className="text-gray-400 font-normal ml-2">({result.year})</span>
+                      <span className="text-ink-400 font-normal ml-2">({result.year})</span>
                     )}
                   </h3>
 
@@ -156,11 +156,11 @@ export default function AddShowPage() {
                   )}
 
                   {result.overview && (
-                    <p className="text-gray-400 text-sm line-clamp-2">{result.overview}</p>
+                    <p className="text-ink-400 text-sm line-clamp-2">{result.overview}</p>
                   )}
 
                   {result.inLibrary ? (
-                    <span className="inline-block mt-3 text-gray-400 text-sm">
+                    <span className="inline-block mt-3 text-ink-400 text-sm">
                       Already in library
                     </span>
                   ) : (
@@ -198,7 +198,7 @@ export default function AddShowPage() {
         {/* Empty State */}
         {!loading && results.length === 0 && query.length > 0 && (
           <div className="text-center py-12 bg-gray-800 rounded-lg">
-            <p className="text-gray-400">No results found. Try a different search.</p>
+            <p className="text-ink-400">No results found. Try a different search.</p>
           </div>
         )}
       </div>
@@ -219,7 +219,7 @@ function AddButton({
 }) {
   const baseClasses = 'px-3 py-1 rounded text-sm font-medium transition-colors disabled:opacity-50';
   const variantClasses = variant === 'primary'
-    ? 'bg-blue-600 hover:bg-blue-500'
+    ? 'bg-accent text-on-accent hover:bg-accent-hover'
     : 'bg-gray-600 hover:bg-gray-500';
 
   return (

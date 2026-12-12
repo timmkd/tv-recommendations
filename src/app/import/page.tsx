@@ -77,7 +77,7 @@ export default function ImportPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <div className="min-h-screen bg-page text-ink p-8">
       <div className="max-w-2xl mx-auto">
         <Link href="/" className="text-blue-400 hover:text-blue-300 mb-8 inline-block">
           &larr; Back to Home
@@ -93,7 +93,7 @@ export default function ImportPage() {
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm text-gray-400 mb-2">Trakt Username</label>
+              <label className="block text-sm text-ink-400 mb-2">Trakt Username</label>
               <input
                 type="text"
                 value={traktUsername}
@@ -104,7 +104,7 @@ export default function ImportPage() {
             </div>
 
             <div>
-              <label className="block text-sm text-gray-400 mb-2">Default Watching Context</label>
+              <label className="block text-sm text-ink-400 mb-2">Default Watching Context</label>
               <select
                 value={watchingContext}
                 onChange={(e) => setWatchingContext(e.target.value as 'solo' | 'with-wife' | 'both')}
@@ -114,7 +114,7 @@ export default function ImportPage() {
                 <option value="with-wife">With Wife</option>
                 <option value="both">Both</option>
               </select>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-ink-500 mt-1">
                 You can change this per show later
               </p>
             </div>
@@ -123,14 +123,14 @@ export default function ImportPage() {
               <button
                 onClick={handlePreview}
                 disabled={previewLoading || !traktUsername.trim()}
-                className="flex-1 bg-gray-600 hover:bg-gray-500 disabled:bg-gray-700 disabled:text-gray-500 px-4 py-2 rounded font-medium transition-colors"
+                className="flex-1 bg-gray-600 hover:bg-gray-500 disabled:bg-gray-700 disabled:text-ink-500 px-4 py-2 rounded font-medium transition-colors"
               >
                 {previewLoading ? 'Loading...' : 'Preview'}
               </button>
               <button
                 onClick={handleImport}
                 disabled={loading || !traktUsername.trim()}
-                className="flex-1 bg-red-600 hover:bg-red-500 disabled:bg-gray-700 disabled:text-gray-500 px-4 py-2 rounded font-medium transition-colors"
+                className="flex-1 bg-red-600 hover:bg-red-500 text-white disabled:bg-gray-700 disabled:text-ink-500 px-4 py-2 rounded font-medium transition-colors"
               >
                 {loading ? 'Importing...' : 'Import'}
               </button>
@@ -163,7 +163,7 @@ export default function ImportPage() {
             {preview.shows.length > 0 && (
               <div className="max-h-96 overflow-y-auto">
                 <table className="w-full text-sm">
-                  <thead className="text-gray-400 border-b border-gray-700">
+                  <thead className="text-ink-400 border-b border-gray-700">
                     <tr>
                       <th className="text-left py-2">Title</th>
                       <th className="text-left py-2">Year</th>
@@ -175,17 +175,17 @@ export default function ImportPage() {
                     {preview.shows.map((show, i) => (
                       <tr key={i} className="border-b border-gray-700/50">
                         <td className="py-2">{show.title}</td>
-                        <td className="py-2 text-gray-400">{show.year || '-'}</td>
+                        <td className="py-2 text-ink-400">{show.year || '-'}</td>
                         <td className="py-2">
                           <span className={`px-2 py-0.5 rounded text-xs ${
                             show.status === 'completed' ? 'bg-green-900 text-green-300' :
                             show.status === 'watching' ? 'bg-blue-900 text-blue-300' :
-                            'bg-gray-700 text-gray-300'
+                            'bg-gray-700 text-ink-300'
                           }`}>
                             {show.status}
                           </span>
                         </td>
-                        <td className="py-2 text-gray-400">
+                        <td className="py-2 text-ink-400">
                           {show.personalRating ? `${show.personalRating}/10` : '-'}
                         </td>
                       </tr>
@@ -218,7 +218,7 @@ export default function ImportPage() {
                 )}
                 <Link
                   href="/recommendations"
-                  className="inline-block mt-4 bg-green-600 hover:bg-green-500 px-4 py-2 rounded font-medium"
+                  className="inline-block mt-4 bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded font-medium"
                 >
                   Get Recommendations &rarr;
                 </Link>
@@ -236,8 +236,8 @@ export default function ImportPage() {
                 )}
                 {(result.error?.includes('TRAKT_CLIENT_ID') || result.errors?.some(e => e.includes('TRAKT_CLIENT_ID'))) && (
                   <div className="mt-4 p-3 bg-gray-800 rounded text-sm">
-                    <p className="text-gray-300 mb-2">To fix this:</p>
-                    <ol className="text-gray-400 list-decimal list-inside space-y-1">
+                    <p className="text-ink-300 mb-2">To fix this:</p>
+                    <ol className="text-ink-400 list-decimal list-inside space-y-1">
                       <li>Go to <a href="https://trakt.tv/oauth/applications" target="_blank" className="text-blue-400 hover:underline">trakt.tv/oauth/applications</a></li>
                       <li>Create a new application (any name, any redirect URL)</li>
                       <li>Copy the <strong>Client ID</strong></li>
@@ -253,10 +253,10 @@ export default function ImportPage() {
         {/* JustWatch Section (placeholder) */}
         <div className="bg-gray-800 rounded-lg p-6 opacity-50">
           <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-            <span className="text-yellow-500">JustWatch</span> Import
+            <span className="text-yellow-400">JustWatch</span> Import
             <span className="text-xs bg-gray-700 px-2 py-1 rounded">Coming Soon</span>
           </h2>
-          <p className="text-gray-400 text-sm">
+          <p className="text-ink-400 text-sm">
             JustWatch import will be added in a future update.
           </p>
         </div>

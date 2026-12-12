@@ -26,7 +26,7 @@ export function ShowModalProvider({ children }: { children: ReactNode }) {
       {children}
       {tmdbId != null && (
         // The modal inherits its text colour from the page (as on /shows)
-        <div className="text-white">
+        <div className="text-ink">
         <ShowEditModal
           showId={`overlay-${tmdbId}`}
           isOpen

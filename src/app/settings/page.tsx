@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import type { Settings, StreamingService } from '@/types';
+import AppearanceControl from '@/components/AppearanceControl';
 
 function SettingsContent() {
   const searchParams = useSearchParams();
@@ -98,14 +99,14 @@ function SettingsContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 text-white p-8 flex items-center justify-center">
+      <div className="min-h-screen bg-page text-ink p-8 flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <div className="min-h-screen bg-page text-ink p-8">
       <div className="max-w-2xl mx-auto">
         <Link href="/" className="text-blue-400 hover:text-blue-300 mb-8 inline-block">
           &larr; Back to Home
@@ -113,10 +114,16 @@ function SettingsContent() {
 
         <h1 className="text-3xl font-bold mb-8">Settings</h1>
 
+        {/* Appearance */}
+        <div className="bg-gray-800 rounded-lg p-6 mb-8">
+          <h2 className="text-xl font-semibold mb-4">Appearance</h2>
+          <AppearanceControl />
+        </div>
+
         {/* Streaming Services */}
         <div className="bg-gray-800 rounded-lg p-6 mb-8">
           <h2 className="text-xl font-semibold mb-4">Streaming Services</h2>
-          <p className="text-gray-400 text-sm mb-4">
+          <p className="text-ink-400 text-sm mb-4">
             Select the services you&apos;re currently subscribed to. This helps with recommendations.
           </p>
 
@@ -127,12 +134,12 @@ function SettingsContent() {
                 onClick={() => toggleService(service.slug)}
                 className={`p-3 rounded-lg text-left transition-all ${
                   service.isSubscribed
-                    ? 'bg-blue-600 hover:bg-blue-500'
+                    ? 'bg-accent text-on-accent hover:bg-accent-hover'
                     : 'bg-gray-700 hover:bg-gray-600'
                 }`}
               >
                 <div className="font-medium">{service.name}</div>
-                <div className="text-xs text-gray-300">
+                <div className={`text-xs ${service.isSubscribed ? 'text-on-accent/80' : 'text-ink-300'}`}>
                   {service.isSubscribed ? 'Subscribed' : 'Not subscribed'}
                 </div>
               </button>
@@ -142,7 +149,7 @@ function SettingsContent() {
           <button
             onClick={saveSettings}
             disabled={saving}
-            className="mt-6 bg-green-600 hover:bg-green-500 disabled:bg-gray-700 px-6 py-2 rounded font-medium w-full"
+            className="mt-6 bg-green-600 hover:bg-green-500 text-white disabled:bg-gray-700 disabled:text-ink-500 px-6 py-2 rounded font-medium w-full"
           >
             {saving ? 'Saving...' : saved ? 'Saved!' : 'Save Changes'}
           </button>
@@ -151,7 +158,7 @@ function SettingsContent() {
         {/* API Keys Info */}
         <div className="bg-gray-800 rounded-lg p-6 mb-8">
           <h2 className="text-xl font-semibold mb-4">API Keys</h2>
-          <p className="text-gray-400 text-sm mb-4">
+          <p className="text-ink-400 text-sm mb-4">
             API keys are configured in your <code className="bg-gray-700 px-1 rounded">.env.local</code> file.
           </p>
 
@@ -166,7 +173,7 @@ function SettingsContent() {
             </div>
           </div>
 
-          <div className="mt-4 p-3 bg-gray-700 rounded text-sm text-gray-400">
+          <div className="mt-4 p-3 bg-gray-700 rounded text-sm text-ink-400">
             <p className="font-medium mb-1">Example .env.local:</p>
             <code className="block">
               TMDB_API_KEY=your_tmdb_key<br />
@@ -189,14 +196,14 @@ function SettingsContent() {
             <div className="flex justify-between items-center p-3 bg-gray-700 rounded">
               <div>
                 <span className="font-medium">Username</span>
-                <p className="text-sm text-gray-400">{settings?.traktUsername || 'Not set'}</p>
+                <p className="text-sm text-ink-400">{settings?.traktUsername || 'Not set'}</p>
               </div>
             </div>
 
             <div className="flex justify-between items-center p-3 bg-gray-700 rounded">
               <div>
                 <span className="font-medium">Connection Status</span>
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-ink-400">
                   {settings?.traktAuth ? (
                     <span className="text-green-400">Connected (accurate watch progress enabled)</span>
                   ) : (
@@ -207,21 +214,21 @@ function SettingsContent() {
               {settings?.traktAuth ? (
                 <button
                   onClick={disconnectTrakt}
-                  className="bg-red-600 hover:bg-red-500 px-4 py-2 rounded text-sm font-medium"
+                  className="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded text-sm font-medium"
                 >
                   Disconnect
                 </button>
               ) : (
                 <a
                   href="/api/auth/trakt"
-                  className="bg-red-600 hover:bg-red-500 px-4 py-2 rounded text-sm font-medium"
+                  className="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded text-sm font-medium"
                 >
                   Connect to Trakt
                 </a>
               )}
             </div>
 
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-ink-500">
               Connecting to Trakt enables accurate &quot;watching&quot; vs &quot;completed&quot; status by checking your episode progress.
             </p>
           </div>
@@ -243,7 +250,7 @@ function SettingsContent() {
 export default function SettingsPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gray-900 text-white p-8 flex items-center justify-center">
+      <div className="min-h-screen bg-page text-ink p-8 flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
       </div>
     }>

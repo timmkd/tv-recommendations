@@ -17,10 +17,10 @@ export const FALLBACK_NAMES: Record<string, string> = {
 export function isLive(r: PlatformShowRow) { return LIVE_CATEGORIES.includes(r.watchCategory); }
 
 export function Score({ r }: { r: PlatformShowRow }) {
-  if (r.qualityScore == null) return <span className="text-gray-500">—</span>;
+  if (r.qualityScore == null) return <span className="text-ink-500">—</span>;
   const rated = r.rating != null;
   return (
-    <span className={rated ? 'text-yellow-300' : 'text-gray-300'} title={rated ? 'Your rating' : 'Predicted'}>
+    <span className={rated ? 'text-yellow-300' : 'text-ink-300'} title={rated ? 'Your rating' : 'Predicted'}>
       {rated ? '' : '~'}{r.qualityScore}★
     </span>
   );
@@ -32,25 +32,25 @@ export function Binge({ r }: { r: PlatformShowRow }) {
   if (value == null) return null;
   const tip = `${own != null ? 'Your bingeability' : 'Predicted bingeability'}${r.bingeRamp ? ` — ${r.bingeRamp}` : ''}`;
   return (
-    <span className={own != null ? 'text-teal-300' : 'text-teal-500'} title={tip}>
+    <span className={own != null ? 'text-teal-300' : 'text-teal-400'} title={tip}>
       {own != null ? '' : '~'}{value}/5 binge
     </span>
   );
 }
 
 export function ModeBadge({ mode }: { mode: PlatformShowRow['watchMode'] }) {
-  if (!mode) return <span className="px-1.5 py-0.5 rounded text-[10px] bg-gray-700 text-gray-400">no mode</span>;
+  if (!mode) return <span className="px-1.5 py-0.5 rounded text-[10px] bg-gray-700 text-ink-400">no mode</span>;
   return (
-    <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${mode === 'solo' ? 'bg-purple-800 text-purple-100' : 'bg-pink-800 text-pink-100'}`}>
+    <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${mode === 'solo' ? 'bg-purple-900/60 text-purple-200' : 'bg-pink-900/60 text-pink-200'}`}>
       {mode}
     </span>
   );
 }
 
 export function LiveBadge({ r }: { r: PlatformShowRow }) {
-  if (r.watchCategory === 'new-season-waiting') return <span className="px-1.5 py-0.5 rounded text-[10px] bg-blue-700 text-blue-100">new season</span>;
-  if (isLive(r)) return <span className="px-1.5 py-0.5 rounded text-[10px] bg-blue-700 text-blue-100">in progress</span>;
-  return <span className="px-1.5 py-0.5 rounded text-[10px] bg-gray-700 text-gray-300">start</span>;
+  if (r.watchCategory === 'new-season-waiting') return <span className="px-1.5 py-0.5 rounded text-[10px] bg-blue-900/60 text-blue-200">new season</span>;
+  if (isLive(r)) return <span className="px-1.5 py-0.5 rounded text-[10px] bg-blue-900/60 text-blue-200">in progress</span>;
+  return <span className="px-1.5 py-0.5 rounded text-[10px] bg-gray-700 text-ink-300">start</span>;
 }
 
 /** `platforms` = every selected platform carrying the season needed next (defaults to the row's own). */
@@ -66,17 +66,17 @@ export function NextCard({ r, name, platforms }: { r: PlatformShowRow; name: Nam
       </ShowTitle>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-1.5 min-w-0">
-          <ShowTitle tmdbId={r.tmdbId} className="font-medium text-white truncate min-w-0">{r.title}</ShowTitle>
-          <span className="text-gray-500 shrink-0">{r.year}</span>
+          <ShowTitle tmdbId={r.tmdbId} className="font-medium text-ink truncate min-w-0">{r.title}</ShowTitle>
+          <span className="text-ink-500 shrink-0">{r.year}</span>
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
           <Score r={r} />
           <Binge r={r} />
           <LiveBadge r={r} />
-          <span className="text-gray-400">{on.map(name).join(', ')}</span>
-          {r.traktNextEpisode && isLive(r) && <span className="text-gray-500">next {r.traktNextEpisode}</span>}
+          <span className="text-ink-400">{on.map(name).join(', ')}</span>
+          {r.traktNextEpisode && isLive(r) && <span className="text-ink-500">next {r.traktNextEpisode}</span>}
         </div>
-        <div className="mt-1 text-[11px] text-gray-500">
+        <div className="mt-1 text-[11px] text-ink-500">
           {r.numberOfSeasons ? `${r.numberOfSeasons} season${r.numberOfSeasons === 1 ? '' : 's'}` : ''}
           {r.showStatus ? ` · ${r.showStatus}` : ''}
         </div>
@@ -93,13 +93,13 @@ export function WaitingRow({ w, name }: { w: WaitingShow; name: NameFn }) {
       ? `S${r.nextSeason} not streaming in Australia yet`
       : `S${r.nextSeason} only on ${w.nextSeasonOn.map(name).join(', ')}`;
   return (
-    <ShowRow as="li" tmdbId={r.tmdbId} className="flex items-center gap-2 py-1.5 px-1 -mx-1 rounded border-b border-gray-800 last:border-0 text-sm hover:bg-gray-700/50">
+    <ShowRow as="li" tmdbId={r.tmdbId} className="flex items-center gap-2 py-1.5 px-1 -mx-1 rounded border-b border-gray-700 last:border-0 text-sm hover:bg-gray-700/50">
       <Score r={r} />
       <span className="text-xs"><Binge r={r} /></span>
-      <ShowTitle tmdbId={r.tmdbId} className="text-white truncate min-w-0">{r.title}</ShowTitle>
+      <ShowTitle tmdbId={r.tmdbId} className="text-ink truncate min-w-0">{r.title}</ShowTitle>
       <ModeBadge mode={r.watchMode} />
-      {r.traktNextEpisode && <span className="text-[11px] text-gray-500">next {r.traktNextEpisode}</span>}
-      <span className="ml-auto text-[11px] text-gray-400 text-right">{where}</span>
+      {r.traktNextEpisode && <span className="text-[11px] text-ink-500">next {r.traktNextEpisode}</span>}
+      <span className="ml-auto text-[11px] text-ink-400 text-right">{where}</span>
     </ShowRow>
   );
 }

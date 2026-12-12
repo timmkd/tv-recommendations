@@ -85,7 +85,7 @@ export default function WatchNext({ rows, platforms, subscribed, names, initialS
         className={`px-2 py-1 rounded text-xs cursor-pointer transition-colors ${
           active
             ? sub ? 'bg-emerald-700 text-white ring-1 ring-emerald-400' : 'bg-sky-700 text-white ring-1 ring-sky-400'
-            : sub ? 'bg-gray-800 text-gray-400 ring-1 ring-gray-600 hover:bg-gray-700' : 'bg-gray-800/50 text-gray-500 ring-1 ring-gray-700 hover:bg-gray-700 hover:text-gray-300'
+            : sub ? 'bg-gray-800 text-ink-400 ring-1 ring-gray-600 hover:bg-gray-700' : 'bg-gray-800/50 text-ink-500 ring-1 ring-gray-700 hover:bg-gray-700 hover:text-ink-300'
         }`}
       >
         {name(p)} <span className={active ? 'opacity-80' : 'opacity-60'}>{counts[p] || 0}</span>
@@ -97,7 +97,7 @@ export default function WatchNext({ rows, platforms, subscribed, names, initialS
       type="button"
       title={title}
       onClick={() => apply(set)}
-      className={`px-2 py-1 rounded text-xs cursor-pointer ${on ? 'bg-purple-600 text-white' : 'bg-gray-700 text-gray-200 hover:bg-gray-600'}`}
+      className={`px-2 py-1 rounded text-xs cursor-pointer ${on ? 'bg-purple-600 text-white' : 'bg-gray-700 text-ink-200 hover:bg-gray-600'}`}
     >
       {label}
     </button>
@@ -105,7 +105,7 @@ export default function WatchNext({ rows, platforms, subscribed, names, initialS
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-white mb-2">Watch next <span className="text-sm font-normal text-gray-400">{heading}</span></h2>
+      <h2 className="text-lg font-semibold text-ink mb-2">Watch next <span className="text-sm font-normal text-ink-400">{heading}</span></h2>
 
       <div className="mb-4 space-y-1.5">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -117,32 +117,32 @@ export default function WatchNext({ rows, platforms, subscribed, names, initialS
         </div>
         {others.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] uppercase tracking-wide text-gray-500 mr-1">Not subscribed</span>
+            <span className="text-[11px] uppercase tracking-wide text-ink-500 mr-1">Not subscribed</span>
             {others.map(chip)}
           </div>
         )}
-        <p className="text-[11px] text-gray-500">Click a platform to switch it on or off; Alt-click to see only that one. The number is its 4★+ shelf.</p>
+        <p className="text-[11px] text-ink-500">Click a platform to switch it on or off; Alt-click to see only that one. The number is its 4★+ shelf.</p>
       </div>
 
       {selected.length === 0 ? (
-        <p className="text-sm text-gray-500">No platform selected. Pick one above.</p>
+        <p className="text-sm text-ink-500">No platform selected. Pick one above.</p>
       ) : next.length === 0 ? (
-        <p className="text-sm text-gray-500">Nothing at 4★+ on {isDefault ? 'a subscribed service' : 'the selected platforms'}. Check the grades below for where the shelf is.</p>
+        <p className="text-sm text-ink-500">Nothing at 4★+ on {isDefault ? 'a subscribed service' : 'the selected platforms'}. Check the grades below for where the shelf is.</p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           <div>
-            <h3 className="text-xs uppercase tracking-wide text-purple-300 mb-2">Solo <span className="text-gray-500">({soloAll.length})</span></h3>
+            <h3 className="text-xs uppercase tracking-wide text-purple-300 mb-2">Solo <span className="text-ink-500">({soloAll.length})</span></h3>
             <div className="space-y-2">{cut(soloAll, LIMIT).map((r) => <NextCard key={r.tmdbId} r={r} name={name} platforms={onSelected[r.tmdbId]} />)}</div>
-            {soloAll.length === 0 && <p className="text-sm text-gray-500">Nothing solo at 4★+.</p>}
+            {soloAll.length === 0 && <p className="text-sm text-ink-500">Nothing solo at 4★+.</p>}
           </div>
           <div>
-            <h3 className="text-xs uppercase tracking-wide text-pink-300 mb-2">Together <span className="text-gray-500">({togetherAll.length})</span></h3>
+            <h3 className="text-xs uppercase tracking-wide text-pink-300 mb-2">Together <span className="text-ink-500">({togetherAll.length})</span></h3>
             <div className="space-y-2">{cut(togetherAll, LIMIT).map((r) => <NextCard key={r.tmdbId} r={r} name={name} platforms={onSelected[r.tmdbId]} />)}</div>
-            {togetherAll.length === 0 && <p className="text-sm text-gray-500">Nothing together at 4★+.</p>}
+            {togetherAll.length === 0 && <p className="text-sm text-ink-500">Nothing together at 4★+.</p>}
           </div>
           {unassignedAll.length > 0 && (
             <div className="md:col-span-2">
-              <h3 className="text-xs uppercase tracking-wide text-gray-400 mb-2">No watch mode set <span className="text-gray-500">({unassignedAll.length})</span></h3>
+              <h3 className="text-xs uppercase tracking-wide text-ink-400 mb-2">No watch mode set <span className="text-ink-500">({unassignedAll.length})</span></h3>
               <div className="grid gap-2 md:grid-cols-2">{cut(unassignedAll, 4).map((r) => <NextCard key={r.tmdbId} r={r} name={name} platforms={onSelected[r.tmdbId]} />)}</div>
             </div>
           )}
@@ -156,13 +156,13 @@ export default function WatchNext({ rows, platforms, subscribed, names, initialS
 
       {waiting.length > 0 && (
         <details className="mt-4 rounded-lg ring-1 ring-gray-700 bg-gray-800/40">
-          <summary className="cursor-pointer select-none px-3 py-2 text-sm text-gray-300">
-            Waiting <span className="text-gray-500">({waiting.length}) — 4★+ on {isDefault ? 'your services' : 'the selected platforms'}, but the next season isn&rsquo;t</span>
+          <summary className="cursor-pointer select-none px-3 py-2 text-sm text-ink-300">
+            Waiting <span className="text-ink-500">({waiting.length}) — 4★+ on {isDefault ? 'your services' : 'the selected platforms'}, but the next season isn&rsquo;t</span>
           </summary>
           <ul className="px-3 pb-2">{waiting.map((w) => <WaitingRow key={w.row.tmdbId} w={w} name={name} />)}</ul>
         </details>
       )}
-      <p className="text-xs text-gray-500 mt-2">
+      <p className="text-xs text-ink-500 mt-2">
         Live shows first, then by score. <Link href="/shows?status=watchlist&unrated=true&sort=predicted" className="text-blue-400 hover:underline">Open the full watchlist →</Link>
       </p>
     </section>
