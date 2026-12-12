@@ -4,6 +4,7 @@ import { FREE_PLATFORMS, MAX_ALIAS, isWorthIt, worthItRows, tier35Rows, type Gra
 import { ShowModalProvider, ShowRow, ShowTitle } from '@/components/ShowModalProvider';
 import { FALLBACK_NAMES, Score, Binge, ModeBadge, isLive } from './parts';
 import WatchNext from './WatchNext';
+import CollapseAll from './CollapseAll';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,23 +33,33 @@ function ShelfRow({ r, alsoOnMap, name }: { r: PlatformShowRow; alsoOnMap: AlsoO
   );
 }
 
-function PlatformSection({ s, rows, alsoOnMap, name }: { s: PlatformSummary; rows: PlatformShowRow[]; alsoOnMap: AlsoOn; name: (slug: string) => string }) {
+const CARD_GRID = 'grid grid-cols-[minmax(10rem,1fr)_4rem_7.5rem_5.5rem_5.5rem_9.5rem_5.5rem_7.5rem] items-center';
+
+/** One report-card row; expands to that platform's shelf. */
+function PlatformRow({ s, rows, alsoOnMap, name }: { s: PlatformSummary; rows: PlatformShowRow[]; alsoOnMap: AlsoOn; name: (slug: string) => string }) {
   const worth = worthItRows(rows);
   const live = worth.filter(isLive);
   const cold = worth.filter((r) => !isLive(r));
   const tail = tier35Rows(rows);
-  const status = s.subscribed ? 'Subscribed' : FREE_PLATFORMS.has(s.platform) ? 'Free' : 'Not subscribed';
+  const free = FREE_PLATFORMS.has(s.platform);
   return (
-    <details id={s.platform} open={s.subscribed} className={`rounded-lg ring-1 ${s.subscribed ? 'ring-emerald-700/60 bg-gray-800/80' : 'ring-gray-700 bg-gray-800/40'}`}>
-      <summary className="cursor-pointer select-none px-3 py-2.5 flex flex-wrap items-center gap-2">
-        <span className={`inline-flex items-center justify-center w-9 h-7 rounded font-bold text-white text-sm ${GRADE_COLORS[s.grade]}`}>{s.grade}</span>
-        <span className="font-semibold text-white">{name(s.platform)}</span>
-        <span className={`text-xs px-1.5 py-0.5 rounded ${s.subscribed ? 'bg-emerald-800 text-emerald-100' : 'bg-gray-700 text-gray-300'}`}>{status}</span>
-        <span className="text-xs text-gray-400 ml-auto">
-          {s.worthIt4plus} worth it · {s.worthItExclusive} exclusive · {s.worthItLive} live · {s.worthItSolo}/{s.worthItTogether} solo/together · {s.tier35} at 3.5★
+    <details id={s.platform} className={`group border-t border-gray-800 last:rounded-b-lg ${s.subscribed ? 'bg-emerald-950/40' : ''}`}>
+      <summary className={`${CARD_GRID} cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden hover:bg-gray-700/40 text-sm`}>
+        <span className="px-3 py-2 flex items-center gap-2 text-white min-w-0">
+          <span className="text-gray-500 text-xs transition-transform group-open:rotate-90">▶</span>
+          <span className="truncate font-medium">{name(s.platform)}</span>
+        </span>
+        <span className="px-2 py-2"><span className={`inline-block px-2 py-0.5 rounded font-bold text-white ${GRADE_COLORS[s.grade]}`} title={s.gradeReason}>{s.grade}</span></span>
+        <span className="px-2 py-2 text-right text-white">{s.worthIt4plus}</span>
+        <span className="px-2 py-2 text-right text-gray-300">{s.worthItExclusive}</span>
+        <span className="px-2 py-2 text-right text-gray-300">{s.worthItLive}</span>
+        <span className="px-2 py-2 text-right text-gray-300">{s.worthItSolo} / {s.worthItTogether}</span>
+        <span className="px-2 py-2 text-right text-gray-500">{s.tier35}</span>
+        <span className={`px-3 py-2 text-xs ${s.subscribed ? 'text-emerald-300' : free ? 'text-sky-300' : 'text-gray-400'}`}>
+          {s.subscribed ? 'Subscribed' : free ? 'Free' : 'Not subscribed'}
         </span>
       </summary>
-      <div className="px-3 pb-3 space-y-3">
+      <div className="px-3 pt-1 pb-4 pl-8 space-y-3 bg-gray-900/40">
         <p className="text-xs text-gray-400">{s.gradeReason}. {s.worthIt45plus} at 4.5★+, {s.worthItSingleSeason} single-season, {s.worthItSeasonsTotal} seasons in total.</p>
         {live.length > 0 && (
           <div>
@@ -110,55 +121,28 @@ export default async function PlatformsPage({ searchParams }: { searchParams: Pr
       <WatchNext rows={nextRows} platforms={filterPlatforms} subscribed={subscribed} names={report.names} initialSelected={initialSelected} />
 
       <section>
-        <h2 className="text-lg font-semibold text-white mb-2">Report card</h2>
-        <div className="overflow-x-auto rounded-lg ring-1 ring-gray-700">
-          <table className="w-full text-sm">
-            <thead className="bg-gray-800 text-gray-300 text-xs uppercase tracking-wide">
-              <tr>
-                <th className="text-left px-3 py-2">Platform</th>
-                <th className="text-left px-2 py-2">Grade</th>
-                <th className="text-right px-2 py-2">4★+ worth it</th>
-                <th className="text-right px-2 py-2">Exclusive</th>
-                <th className="text-right px-2 py-2">Live now</th>
-                <th className="text-right px-2 py-2">Solo / Together</th>
-                <th className="text-right px-2 py-2">3.5★ tail</th>
-                <th className="text-left px-3 py-2">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {report.summary.map((s) => (
-                <tr key={s.platform} className={`border-t border-gray-800 ${s.subscribed ? 'bg-emerald-950/40' : ''}`}>
-                  <td className="px-3 py-2"><a href={`#${s.platform}`} className="text-white hover:underline">{name(s.platform)}</a></td>
-                  <td className="px-2 py-2"><span className={`inline-block px-2 py-0.5 rounded font-bold text-white ${GRADE_COLORS[s.grade]}`} title={s.gradeReason}>{s.grade}</span></td>
-                  <td className="px-2 py-2 text-right text-white">{s.worthIt4plus}</td>
-                  <td className="px-2 py-2 text-right text-gray-300">{s.worthItExclusive}</td>
-                  <td className="px-2 py-2 text-right text-gray-300">{s.worthItLive}</td>
-                  <td className="px-2 py-2 text-right text-gray-300">{s.worthItSolo} / {s.worthItTogether}</td>
-                  <td className="px-2 py-2 text-right text-gray-500">{s.tier35}</td>
-                  <td className="px-3 py-2 text-xs">
-                    <span className={s.subscribed ? 'text-emerald-300' : FREE_PLATFORMS.has(s.platform) ? 'text-sky-300' : 'text-gray-400'}>
-                      {s.subscribed ? 'Subscribed' : FREE_PLATFORMS.has(s.platform) ? 'Free' : 'Not subscribed'}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <h2 className="text-lg font-semibold text-white mb-2">Report card <span className="text-sm font-normal text-gray-400">click a platform to open its shelf</span></h2>
+        {/* The header sticks under the nav bar. Sticky cannot work inside a scroll container, so horizontal scroll is for narrow screens only. */}
+        <div className="overflow-x-auto lg:overflow-visible rounded-lg ring-1 ring-gray-700">
+          <div className="min-w-[52rem]" data-report-card>
+            <div className={`${CARD_GRID} lg:sticky lg:top-[57px] z-30 rounded-t-lg shadow-md shadow-black/40 bg-gray-800 text-gray-300 text-xs uppercase tracking-wide whitespace-nowrap`}>
+              <span className="px-3 py-2 pl-8">Platform<CollapseAll /></span>
+              <span className="px-2 py-2">Grade</span>
+              <span className="px-2 py-2 text-right">4★+ worth it</span>
+              <span className="px-2 py-2 text-right">Exclusive</span>
+              <span className="px-2 py-2 text-right">Live now</span>
+              <span className="px-2 py-2 text-right">Solo / Together</span>
+              <span className="px-2 py-2 text-right">3.5★ tail</span>
+              <span className="px-3 py-2">Status</span>
+            </div>
+            {report.summary.map((s) => (
+              <PlatformRow key={s.platform} s={s} rows={report.rows.filter((r) => r.platform === s.platform)} alsoOnMap={report.alsoOn} name={name} />
+            ))}
+          </div>
         </div>
         <p className="text-xs text-gray-500 mt-2">
           Grade starts from the 4★+ count (20+ A, 15 A-, 11 B+, 8 B, 6 C+, 4 C, 2 D+), then moves one step: down when under 30% is exclusive, up when half or more is live, down when subscribed with nothing live. Hover a grade for the reason.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-lg font-semibold text-white mb-2">Shelves</h2>
-        <div className="space-y-2">
-          {report.summary.map((s) => (
-            <PlatformSection key={s.platform} s={s} rows={report.rows.filter((r) => r.platform === s.platform)} alsoOnMap={report.alsoOn} name={name} />
-          ))}
-        </div>
-        <p className="text-xs text-gray-500 mt-3">
-          Unstarted scores are predictions (MAE about 0.5★). Grades resting on rated, in-progress shows are firmer than grades resting on cold starts.
+          {' '}Unstarted scores are predictions (MAE about 0.5★). Grades resting on rated, in-progress shows are firmer than grades resting on cold starts.
         </p>
       </section>
     </main>
