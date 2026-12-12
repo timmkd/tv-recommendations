@@ -211,8 +211,17 @@ export default function ShowEditModal({
           // Try main Trakt endpoint first (includes new imports), then fallback to overlays
           let found: Show | undefined;
 
-          // First try the full Trakt endpoint
+          // Fastest path: the single-show local endpoint (used when the caller
+          // has no show list to pass as initialShow, e.g. the /platforms page)
           try {
+            const response = await fetch(`/api/shows?id=${encodeURIComponent(showId)}`);
+            if (response.ok) found = await response.json();
+          } catch {
+            // fall through to the list endpoints
+          }
+
+          // Then the full Trakt endpoint
+          if (!found) try {
             const response = await fetch('/api/trakt/shows');
             if (response.ok) {
               const shows = await response.json();
