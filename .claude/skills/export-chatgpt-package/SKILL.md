@@ -90,6 +90,9 @@ sections:
    3.5★ tail size (`tier35`). Name shows; do not pad.
 4. **Recommendation** — keep / drop / start next / then, each with the shows that
    earn the decision. One line each. Compare against the subscribed set.
+   **Prime Video is always on** (bundled with the user's Amazon Prime): never
+   put it in keep / drop / review, whatever its grade. It appears only in
+   "start next" lines, like the free-to-air services.
 5. **Caveat** — unstarted scores are predictions (MAE ≈ 0.5★; see
    `docs/taste-profile.md` Prediction Accuracy); grades resting on rated live
    shows are firmer than grades resting on cold starts.

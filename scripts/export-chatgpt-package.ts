@@ -230,7 +230,7 @@ Hard facts to respect:
 - Shows predicted below 3★ are deliberately never revisited.
 
 Deliver (in this order):
-1. A platform report card: for each platform, how much 4★+ content is unfinished, how much is exclusive, how much is live (mid-season / new season waiting) vs cold starts, the solo/together split, and a letter grade with one paragraph of reasoning. Then a subscription recommendation: keep / drop / start next, with the shows that earn each decision.
+1. A platform report card: for each platform, how much 4★+ content is unfinished, how much is exclusive, how much is live (mid-season / new season waiting) vs cold starts, the solo/together split, and a letter grade with one paragraph of reasoning. Then a subscription recommendation: keep / drop / start next, with the shows that earn each decision. Prime Video is always on (bundled with Amazon Prime), so never recommend dropping or reviewing it; only the other paid services rotate.
 2. A watch-next list of 10 shows across the subscribed platforms, split solo vs together, each with one line on why now.
 3. Prediction diagnostics: where the predictions miss systematically (by genre, origin, watch mode, season count, year), using \`predictionDelta\` and quoting \`reviewNote\` where it explains a miss.
 4. Anything in the data that contradicts the taste profile's stated rules, with the rows that show it.

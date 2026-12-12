@@ -432,10 +432,12 @@ Include `tmdbId` and `posterPath` when possible so poster images display.
 ### Current Subscriptions
 
 The `streamingServices` table (`isSubscribed` column) is the source of truth.
-Current list (confirmed with the user 2026-12-01): **Apple TV+, Prime Video**, plus
-the free-to-air **ABC iview, SBS On Demand, 7plus, 9Now**. **Disney+ is gone** — the
-2026-12-01 sync found the table already changed (Disney+ out; Apple TV+ and the
-free-to-air services in), and the user confirmed the table is right. Binge was
+Current list (confirmed with the user 2026-12-09): **Apple TV+, Prime Video, Disney+**,
+plus the free-to-air **ABC iview, SBS On Demand, 7plus, 9Now**. **Disney+ is back** — it
+was dropped around 2026-12-01, then re-added in-app before 2026-12-09; the user
+confirmed the table is right. **Prime Video is permanent**: it comes with the user's
+Amazon Prime membership, so never suggest reviewing or dropping it. Only Apple TV+
+and Disney+ are rotation decisions. Binge was
 cancelled 2026-11-12. 7plus was added 2026-11-04 (the user: "Channel 7, which I do
 have" — free-to-air, but marked subscribed so The Rookie S7–8 count). (The
 2026-11-12 list — Disney+, Prime Video, 7plus — the 2026-10-28 list — Binge,

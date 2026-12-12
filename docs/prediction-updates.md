@@ -1636,3 +1636,23 @@ Trakt refreshed for 13 shows via the browser session; IMDB unavailable, Trakt is
 
 **Checked and left unchanged (no write):** Apocalypse 3★ T — 23 votes still unusable, no finale coverage, the sag call stands; Return to Paradise 3.5★ T — S2 aired to cosy-crime notices, but the case-of-the-week cluster (Monk, Elsbeth 3★) still caps it; Tracker 3.5★ T — 63 eps, S3 RT 77% on 3 reviews, same case-of-the-week shape.
 **Skipped (recently re-verified / pre-air):** Youth — thin-vote only, refreshed 2026-11-04; High Value Target — thin-vote only, predicted 2026-11-12; 12 12 12, DIG, Where's Wanda? — predicted today; Harry Potter — pre-air, re-derive after 2026-12-25.
+
+## 2026-12-09 — Library sync (/sync-library)
+
+**Streaming** (`resync-streaming.ts`, JustWatch): 419 shows, 5 changed (seasons=399/419) —
+High Country +sbs-on-demand; The Rookie +stan; Boiling Point +stan; Ludwig +foxtel-now (Max);
+The Hardacres lost abc-iview.
+**Watch status** (`resync-watch-status.ts` from the 2026-12-09 browser capture,
+262 watched / 161 watchlist / 262 progress rows): 5 moves — The Paper → completed,
+Stick → completed, Ted Lasso → completed, Only Murders in the Building → watching,
+Abbott Elementary → watching. Episode progress: 16 shows updated (`sync-progress.ts`).
+**Imported from Trakt:** none. **Tombstoned, not re-imported:** Monsters at Work, Zootopia+,
+Dream Productions, Rugrats, Aladdin, SS-GB.
+**Stalled list:** unchanged.
+**Predicted:** nothing new.
+**Watch sync** (`/sync-watches`, run first): 19 episodes Trakt → JustWatch on 6 shows, 0 → Trakt;
+7 shows skipped for episode-numbering mismatch.
+**Recheck screen** (`airtime-screen.ts`): 7 flagged, all re-verified 2026-12-01 or later with ≤1 new
+episode since — no recheck run. Harry Potter after 2026-12-25 (pre-air); 12 12 12 after its finale
+(~2026-12-24, 5/8 aired); Return to Paradise and Tracker re-flag only because NEW-EPISODES counts from
+the original batch date, not the 2026-12-01 check.
